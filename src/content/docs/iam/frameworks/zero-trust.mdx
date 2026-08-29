@@ -23,21 +23,21 @@ one sentence true at scale.
 
 ## The machinery
 
-- **Policy Decision Point and Policy Enforcement Point.** Every request path routes
+- **Policy Decision Point and Policy Enforcement Point:** every request path routes
   through an enforcement point that asks a decision point: *should this be allowed, right
   now, given this identity, this device, this resource, this context?* The words doing the
   work are "right now" — the decision is per-request and re-evaluated as context changes,
   which is what separates the architecture from a login page with extra steps.
-- **Identity as the perimeter.** With no trusted network, the entire authorization burden
+- **Identity as the perimeter:** with no trusted network, the entire authorization burden
   moves into identity and device posture. In practice that makes
   [Conditional Access](/iam/azure-identity/) and its equivalents the real PDP of most
   estates — the place where "user + device + location + risk" becomes an allow, a
   step-up, or a deny.
-- **Microsegmentation.** The network half of the same principle: if no zone is trusted,
+- **Microsegmentation:** the network half of the same principle: if no zone is trusted,
   no flow is implicit, and [east-west reachability](/cloud-infra/network-segmentation/)
   becomes something you grant rather than something that exists. Containment stops being
   an incident-time activity and becomes a property of the design.
-- **Signals feeding the decision.** Device health, patch level, credential strength,
+- **Signals feeding the decision:** device health, patch level, credential strength,
   behavioral risk — the decision point is only as good as its inputs, which is why zero
   trust programs quietly become telemetry programs.
 
@@ -58,13 +58,13 @@ parallel as the long-lead item; data-level policy is usually last because it dep
 
 ## How it fails
 
-- **As a purchase.** ZTNA replacing the VPN is a fine project and is one pillar at one
+- **As a purchase:** ZTNA replacing the VPN is a fine project and is one pillar at one
   stage. Declaring victory there leaves lateral movement, standing privilege and implicit
   service-to-service trust exactly where they were.
-- **As a rebranding.** The same network, the same standing access, a new dashboard.
+- **As a rebranding:** the same network, the same standing access, a new dashboard.
   The test is behavioral: did any request that used to succeed on location alone start
   failing? If nothing broke, nothing changed.
-- **As a human-only model.** The framework's language assumes subjects that authenticate
+- **As a human-only model:** the framework's language assumes subjects that authenticate
   interactively. The [non-human majority](/iam/non-human-identity/) of the directory —
   and [autonomous agents](/iam/frameworks/zero-knowledge-trust/) after them — stretch its
   assumptions hardest, because "verify at request time" presumes the requester's identity

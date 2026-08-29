@@ -24,20 +24,20 @@ space follows from that sentence.
 
 ## The five hard questions
 
-- **Delegated authority and scoping.** "Book my travel" requires spending authority,
+- **Delegated authority and scoping:** "Book my travel" requires spending authority,
   bounded — this trip, this budget, these vendors. Encoding *what I meant* rather than
   *what I said* as an enforceable scope is unsolved in the general case, and it is the
   whole game.
-- **On-behalf-of flows.** The agent acts *as* the user while being distinctly itself.
+- **On-behalf-of flows:** the agent acts *as* the user while being distinctly itself.
   When it books the flight, the audit trail must capture both the authorizing human and
   the interpreting agent, or accountability collapses into "the AI did it."
-- **Credential lifecycle at machine speed.** Agents spawn sub-agents and terminate in
+- **Credential lifecycle at machine speed:** agents spawn sub-agents and terminate in
   seconds — [the NHI lifecycle problem](/iam/non-human-identity/) compressed by three
   orders of magnitude.
-- **Revocation and containment.** A misbehaving agent must be stoppable *mid-action*,
+- **Revocation and containment:** a misbehaving agent must be stoppable *mid-action*,
   and it may already have delegated onward. Revocation has to outrun a tree of
   delegations that acts at machine speed.
-- **Audit of intent.** Reconstructing what an agent was *trying to do*, against what it
+- **Audit of intent:** reconstructing what an agent was *trying to do*, against what it
   was authorized to attempt, is a [forensics](/dfir/investigation-method/) problem with
   barely any tooling.
 
@@ -79,15 +79,15 @@ The framework's load-bearing claims, in our words:
 - **Authorization by proof rather than inspection.** An agent proves it is authorized to
   use a credential without any intermediary seeing the credential — the
   [zero-knowledge primitive](/iam/frameworks/zero-knowledge/) doing access control's job.
-- **Trust re-derived per operation.** Instead of maintaining session trust and patching
+- **Trust re-derived per operation:** instead of maintaining session trust and patching
   the gaps with monitoring, every secret use is an independent cryptographic event —
   scoped, verified and logged at the moment of use. This is the claim that speaks most
   directly to the agent-breaks-the-session problem above.
-- **Sovereignty and explicit delegation.** The secret's owner holds sole decryption
+- **Sovereignty and explicit delegation:** the secret's owner holds sole decryption
   authority; delegation to agents is scoped, time-bound and revocable by design. The
   corpus extends this to end-user AI apps under the name LEASH — the app uses a
   credential it never sees, on the user's terms.
-- **A hardware root.** The strongest tier anchors operations in TPMs, secure enclaves and
+- **A hardware root:** the strongest tier anchors operations in TPMs, secure enclaves and
   [HSMs](/cloud-infra/cryptography-key-management/), with encrypted cloud vaults and
   attested local keystores as the pragmatic middle and edge tiers.
 

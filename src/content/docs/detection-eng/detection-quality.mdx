@@ -106,7 +106,7 @@ Three moves, in descending order of preference:
    and with an expiry. `NOT process = "backup.exe"` is defensible; `NOT host LIKE "srv-*"`
    is a hole with a wildcard.
 3. **Suppress the alert.** Deduplicate or rate-limit while keeping the underlying detection.
-   Useful for genuinely repetitive true positives, dangerous as a substitute for tuning.
+   Useful for repetitive true positives, dangerous as a substitute for tuning.
 
 What each one costs matters. Allowlists accumulate into an undocumented policy that nobody
 can reconstruct — which is exactly what an attacker abusing an allowlisted path relies on.

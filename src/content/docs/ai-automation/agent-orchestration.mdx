@@ -20,7 +20,7 @@ structure that — one agent or many, what they can do, how they coordinate, and
 they *stop*. The demos make this look solved. Production is where the loop that doesn't
 terminate and the cost that runs away are discovered.
 
-## Single-agent vs. multi-agent — when multi is worth it
+## Single-agent vs. multi-agent: when multi is worth it
 
 The reflex to reach for multiple specialized agents is usually wrong, and worth resisting. Each
 agent boundary adds coordination overhead, failure modes, latency, and cost, and multi-agent
@@ -29,7 +29,7 @@ one agent.
 
 - **Single agent** handles most real tasks. A capable model with the right tools and a clear
   objective is simpler, cheaper, and easier to reason about. Start here, always.
-- **Multi-agent** earns its complexity when tasks genuinely parallelize, when strict separation
+- **Multi-agent** earns its complexity when tasks parallelize, when strict separation
   of concerns has value (including [security isolation](/ai-automation/securing-ai/) — a research agent that
   physically cannot reach write tools), or when specialized context or tooling per role
   outweighs the coordination cost.
@@ -84,19 +84,19 @@ subject to the same [retention and deletion](/data-privacy/) obligations as any 
 
 Where agent systems actually fail in production:
 
-- **Loop termination.** An agent that can't achieve its goal may loop forever, or thrash between
+- **Loop termination:** an agent that can't achieve its goal may loop forever, or thrash between
   approaches, burning tokens. You need hard limits — max iterations, cost ceilings, progress
   checks — and a graceful "I couldn't do this," which is harder to build than the happy path and
   more important.
-- **Error handling.** Tools fail, return garbage, time out. A brittle agent propagates the error
+- **Error handling:** tools fail, return garbage, time out. A brittle agent propagates the error
   into a confident wrong conclusion; a robust one treats tool output as untrusted — which it is,
   doubly so when a tool returns attacker-influenced data and the agent is now exposed to
   [indirect prompt injection](/ai-automation/securing-ai/).
-- **Cost and latency.** Every step is an inference call; multi-step multi-agent runs multiply
+- **Cost and latency:** every step is an inference call; multi-step multi-agent runs multiply
   fast, and a task that costs cents in the demo costs real money at scale. This has to be
   designed for — caching, cheaper models for cheaper steps, capping depth — not discovered on
   the bill.
-- **Nondeterminism.** The same input can produce different action sequences, which makes agents
+- **Nondeterminism:** the same input can produce different action sequences, which makes agents
   hard to test and hard to trust. [Golden datasets](/ai-automation/verification/) and bounded scope are how
   you regain enough control to deploy.
 

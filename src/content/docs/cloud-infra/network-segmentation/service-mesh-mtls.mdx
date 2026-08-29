@@ -50,14 +50,14 @@ infrastructure, so there's no secret to distribute and nothing for the
 A mesh (Istio and Linkerd are the reference points) intercepts every connection a workload
 makes and terminates it in a proxy the platform controls. For that price it delivers:
 
-- **mTLS everywhere, by default, with the lifecycle handled.** Certificates issued per
+- **mTLS everywhere, by default, with the lifecycle handled:** certificates issued per
   workload, rotated on the order of hours, with no application code changes — the
   [PKI automation argument](/cloud-infra/cryptography-key-management/pki/) deployed at its
   logical extreme. Rotation this fast also makes revocation mostly moot, which given
   revocation's track record is the honest design.
-- **Authorization policy at layer 7.** Which identities may call which services, down to the
+- **Authorization policy at layer 7:** which identities may call which services, down to the
   method and path — enforced in the proxy, versioned as configuration, auditable as code.
-- **Uniform observability.** Every service-to-service call produces telemetry from the proxy
+- **Uniform observability:** every service-to-service call produces telemetry from the proxy
   layer, which [detection](/detection-eng/data-pipeline/) inherits without per-service
   instrumentation — east-west visibility that otherwise simply doesn't exist.
 
@@ -100,7 +100,7 @@ need:
   names the date each namespace flips to strict — and an audit for namespaces still
   permissive months later is the cheapest health check of the whole program.
 - **Authorization policy starts at the crown jewels.** The payments-accepts-only-checkout
-  rules get written for the few services where caller identity genuinely matters, instead
+  rules get written for the few services where caller identity matters, instead
   of boiling the ocean estate-wide.
 - **Mesh telemetry lands in the [detection pipeline](/detection-eng/data-pipeline/)** — the
   east-west visibility was half the reason to deploy it, and it's wasted if it stops at a

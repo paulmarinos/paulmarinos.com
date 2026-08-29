@@ -75,11 +75,11 @@ absence of alerts.
 
 Three classes of failure, all of which need to be detected automatically:
 
-- **Silent failure.** Volume drops to zero. Usually a schema change, an agent rollout, or a
+- **Silent failure:** volume drops to zero. Usually a schema change, an agent rollout, or a
   pipeline filter — not the disappearance of the attack.
-- **Volume drift.** Slow increase toward unusability, or a step change after an environment
+- **Volume drift:** slow increase toward unusability, or a step change after an environment
   change. Alert on rate-of-change, not absolute count.
-- **Data source outage.** The upstream tier died. This should page, because it blinds every
+- **Data source outage:** the upstream tier died. This should page, because it blinds every
   rule in that directory at once — which is why
   [the repo is organized by data source](/detection-eng/detection-as-code/).
 

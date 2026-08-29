@@ -23,7 +23,7 @@ make them mean anything — and the single most consequential denominator is the
 This is the arithmetic that decides whether a detection program is survivable, so it's
 worth doing explicitly rather than gesturing at.
 
-Take a rule that is genuinely good: **99% sensitivity** (catches almost every true attack)
+Take a rule that is good: **99% sensitivity** (catches almost every true attack)
 and **99% specificity** (fires on only 1% of benign events). Run it against 1,000,000
 events per day in an environment where **10** of those are actually malicious.
 
@@ -47,7 +47,7 @@ attack" but "how often will it fire on a Tuesday". Ask for the second number fir
 the one that decides whether the rule survives contact with the SOC.
 :::
 
-## Descriptive vs. inferential — and which one you actually have
+## Descriptive vs. inferential, and which one you actually have
 
 Most security reporting is descriptive: counts, ratios, trends over the population you
 observed. That is fine, provided nobody quietly upgrades it to an inferential claim.
@@ -66,14 +66,14 @@ and could parse — which correlates strongly with what you already expected to 
 
 Common distortions worth naming in any analysis:
 
-- **Coverage bias.** You detect more in the environments with better logging, which reads
+- **Coverage bias:** you detect more in the environments with better logging, which reads
   as those environments being *worse*. This is the [telemetry gap](/detection-eng/)
   expressed as a statistical artifact.
-- **Survivorship.** Incidents you resolved are documented; the ones nobody noticed are not
+- **Survivorship:** incidents you resolved are documented; the ones nobody noticed are not
   in the dataset by definition.
-- **Retention truncation.** A 30-day window cannot show a 90-day dwell time, and will
+- **Retention truncation:** a 30-day window cannot show a 90-day dwell time, and will
   report dwell times as suspiciously short.
-- **Detection-driven prevalence.** New rule ships, "incidents" spike. The environment
+- **Detection-driven prevalence:** new rule ships, "incidents" spike. The environment
   didn't change; the instrument did.
 
 Only the last one is usually caught, and usually late.
@@ -98,14 +98,14 @@ normal. Quote medians and percentiles.
 
 Reading these critically is part of the job:
 
-- **Percentages without denominators.** "Attacks up 300%" from 2 to 8.
-- **Customer telemetry generalised to the world.** The sampling frame is the vendor's
+- **Percentages without denominators:** "Attacks up 300%" from 2 to 8.
+- **Customer telemetry generalised to the world:** the sampling frame is the vendor's
   install base, not the industry.
-- **Survey data reported as measurement.** Self-reported breach rates measure willingness
+- **Survey data reported as measurement:** self-reported breach rates measure willingness
   to disclose.
-- **Composite risk scores.** Aggregating unlike scales produces a number with no units that
+- **Composite risk scores:** aggregating unlike scales produces a number with no units that
   cannot be argued with — the point is often that it cannot be argued with.
-- **Year-over-year comparisons across a methodology change.** Buried in a footnote, if
+- **Year-over-year comparisons across a methodology change:** buried in a footnote, if
   present at all.
 
 None of this makes vendor reports useless. It makes them evidence with a known bias, which

@@ -27,7 +27,7 @@ are revised frequently. Treat specifics here as orientation and verify against c
 before relying on them.
 :::
 
-## Prompt injection — the unsolved one
+## Prompt injection: the unsolved one
 
 Prompt injection is the signature vulnerability of LLM applications, and the uncomfortable truth
 is that **it is not fully solved and may not be fully solvable** with current architectures. The
@@ -70,15 +70,15 @@ The most important security decision in an agentic system is not what the model 
 
 This reframes the whole problem as [access control](/iam/frameworks/):
 
-- **Least privilege for agents.** An agent should hold the minimum tools and permissions for its
+- **Least privilege for agents:** an agent should hold the minimum tools and permissions for its
   task, and no more. A research agent that only reads cannot be injected into deleting, because
   it has no delete tool — the capability simply isn't in reach.
-- **Scoped, short-lived credentials.** An agent's authority should be bounded and expiring, the
+- **Scoped, short-lived credentials:** an agent's authority should be bounded and expiring, the
   same [temporary-over-standing](/iam/aws-identity/) logic as any workload identity.
-- **Separation of duties across agents.** In [multi-agent systems](/ai-automation/agent-orchestration/), the
+- **Separation of duties across agents:** in [multi-agent systems](/ai-automation/agent-orchestration/), the
   agent exposed to untrusted content should not be the one holding write access — a boundary that
   contains a compromise rather than letting it propagate.
-- **The confused-deputy framing.** An agent acting with its authority on attacker-influenced
+- **The confused-deputy framing:** an agent acting with its authority on attacker-influenced
   input is [exactly the confused deputy](/iam/aws-identity/), and the classic mitigation —
   don't grant the deputy more authority than the request should carry — applies directly.
 
@@ -110,13 +110,13 @@ the specific entries.
 The [supply-chain problem](/appsec/insecure-coding/supply-chain/) has a new surface. You increasingly run
 models, adapters, and datasets you didn't produce, and the trust questions are unfamiliar:
 
-- **Model provenance.** A model downloaded from a hub is code and weights from a third party.
+- **Model provenance:** a model downloaded from a hub is code and weights from a third party.
   Where did it come from, and what's your basis for trusting it? Serialized model formats can
   [execute code on load](/appsec/insecure-coding/deserialization/) — the same deserialization risk, new
   file type.
-- **Poisoned models and datasets.** Training or fine-tuning data can carry backdoors and biases
+- **Poisoned models and datasets:** training or fine-tuning data can carry backdoors and biases
   that survive into behavior, and they're hard to detect by inspection.
-- **Dependency risk.** The ML stack is a deep, fast-moving dependency tree with the
+- **Dependency risk:** the ML stack is a deep, fast-moving dependency tree with the
   [same exposure](/appsec/cicd-security/) as any other — plus its own less-mature tooling.
 
 Treat models and their data as [supply-chain artifacts](/appsec/cicd-security/) with

@@ -29,11 +29,11 @@ backup, not a practice. The parts that matter:
 
 - **The repo is the source of truth.** Console edits either don't happen or get overwritten.
   Anything else produces drift you'll discover during an incident.
-- **Peer review before deploy.** A second reader catches the field that doesn't exist in
+- **Peer review before deploy:** a second reader catches the field that doesn't exist in
   your schema and the logic that will fire ten thousand times.
-- **Tests that run in CI.** At minimum: the rule compiles, and it fires on a known-true
+- **Tests that run in CI:** at minimum: the rule compiles, and it fires on a known-true
   sample without firing on a known-benign one.
-- **Automated deploy.** If shipping is manual, the pipeline is a suggestion.
+- **Automated deploy:** if shipping is manual, the pipeline is a suggestion.
 
 This is [AppSec's SDLC argument](/appsec/) applied to detection content — same
 reasoning, same failure mode when skipped.

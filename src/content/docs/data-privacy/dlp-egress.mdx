@@ -23,10 +23,10 @@ because it substitutes for the harder work that would actually help.
 
 The honest assessment, because pretending otherwise wastes real money:
 
-- **Detection is genuinely hard.** Distinguishing sensitive-data exfiltration from legitimate use
+- **Detection is hard.** Distinguishing sensitive-data exfiltration from legitimate use
   requires understanding content *and* context, and DLP tools are noisy — a false-positive rate
   that gets them tuned toward permissiveness until they catch little.
-- **Trivially evadable by a determined insider.** Encrypt before sending, use a channel the DLP
+- **Trivially evadable by a determined insider:** encrypt before sending, use a channel the DLP
   doesn't watch, photograph the screen. DLP that a motivated person walks around is providing
   assurance it can't back up.
 - **It blocks legitimate work**, generating friction that builds pressure to weaken it, until it's
@@ -41,9 +41,9 @@ a DLP tuned to catch everything catches nothing usable.
 
 ## Where DLP genuinely helps
 
-Used with realistic expectations, DLP has real value:
+Used with realistic expectations, DLP has value:
 
-- **Catching accidents.** Its best case, and a common real loss: the employee who emails the wrong
+- **Catching accidents:** its best case, and a common real loss: the employee who emails the wrong
   spreadsheet, uploads to a personal account by mistake, misconfigures a share. Most data loss is
   error, not malice, and DLP catches errors well.
 - **Enforcing clear policy** on well-defined data — blocking credit card numbers to personal email
@@ -68,7 +68,7 @@ same outbound-is-what-matters point from the network side, here for data:
 - **[Cloud storage](/cloud-infra/network-segmentation/)** — the public bucket, the
   over-shared link, the cross-account copy.
 - **AI tooling** — the fast-growing and least-controlled path. Employees paste sensitive data into
-  external LLM tools, and it leaves the moment they hit enter — a genuinely new egress channel most
+  external LLM tools, and it leaves the moment they hit enter — a new egress channel most
   DLP wasn't built for, and [governing it](/data-privacy/data-governance-ai/) is an unsolved corner.
 
 The unifying principle is the network one: [egress control is the direction that catches
@@ -77,7 +77,7 @@ than default-allow-and-watch. Watching every exit is harder than closing the one
 
 ## Insider risk and the surveillance tradeoff
 
-Insider risk is where data protection meets a genuine ethical and practical tension, and it's worth
+Insider risk is where data protection meets an ethical and practical tension, and it's worth
 being honest about rather than waving through. Detecting insider data theft requires *monitoring
 insiders* — watching what employees do with data — and that monitoring is itself a
 [privacy](/data-privacy/privacy-engineering/) and trust problem:
@@ -91,7 +91,7 @@ insiders* — watching what employees do with data — and that monitoring is it
 
 This is the same [detection-versus-cost](/detection-eng/threat-hunting/) balance as everywhere
 in security, with the sharpest ethical edge, because the subject is your own people. The mature
-position is proportionate monitoring focused on genuinely sensitive data and high-risk actions,
+position is proportionate monitoring focused on sensitive data and high-risk actions,
 with transparency and limits — not a surveillance apparatus justified by a threat that's real but
 rarer than the monitoring it's used to license. Identity-centric signals — a
 [dormant account waking](/iam/governance/), access wildly outside a role — are higher-signal
@@ -115,7 +115,7 @@ A deployment that has accepted the limits above looks different from the brochur
   [default-deny at the boundary](/cloud-infra/network-segmentation/egress-dns/) closes the
   channels DLP would otherwise have to watch.
 - **Insider monitoring keys off [identity signals](/iam/governance/)** — dormant accounts
-  waking, access outside role — with content inspection reserved for the genuinely
+  waking, access outside role — with content inspection reserved for the
   sensitive stores, and the proportionality decision written down.
 
 ## Where this connects

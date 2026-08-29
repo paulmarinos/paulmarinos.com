@@ -23,13 +23,13 @@ caused by responders rather than adversaries.
 Collect in order of how fast the evidence disappears. Getting this wrong destroys the most
 informative material first:
 
-1. **CPU registers and cache** — gone instantly, rarely practical
-2. **Memory** — lost on power-off; contains what exists nowhere else
-3. **Network state** — active connections, ARP, routing; seconds to minutes
-4. **Running processes** — the process list dies with the process
-5. **Disk** — durable, survives reboot
-6. **Logs shipped off-host** — durable, subject to retention
-7. **Backups and archives** — durable, slow to access
+1. **CPU registers and cache:** gone instantly, rarely practical
+2. **Memory:** lost on power-off; contains what exists nowhere else
+3. **Network state:** active connections, ARP, routing; seconds to minutes
+4. **Running processes:** the process list dies with the process
+5. **Disk:** durable, survives reboot
+6. **Logs shipped off-host:** durable, subject to retention
+7. **Backups and archives:** durable, slow to access
 
 The practical implication reverses the instinct of most responders: **capture memory before
 isolating the host**, because network isolation frequently prompts a reboot, and a reboot
@@ -47,7 +47,7 @@ the profile, list processes and look for lineage that shouldn't exist, examine n
 artifacts, hunt injected regions, and extract suspicious sections for
 [malware analysis](/dfir/malware-analysis/).
 
-The recurring finding is a process whose *parent* is wrong — a browser spawning a shell, a
+The recurring finding is a process whose *parent* is wrong: a browser spawning a shell, a
 document reader spawning a script interpreter. Lineage is usually more diagnostic than any
 individual binary.
 
@@ -57,7 +57,7 @@ Slower and durable. What it yields that memory does not: execution artifacts (pr
 shimcache, amcache on Windows), file system timestamps across multiple attributes,
 deleted-but-recoverable content, and persistence mechanisms.
 
-Two cautions worth internalising. **Timestamps are attacker-modifiable** — timestomping is
+Two cautions worth internalising. **Timestamps are attacker-modifiable.** Timestomping is
 cheap, so corroborate across multiple timestamp attributes and independent sources rather
 than trusting one. And **write-blocking matters** when the evidence may be contested;
 mounting a volume read-write to "just check something" is how a defensible investigation
@@ -67,8 +67,8 @@ stops being defensible.
 
 The largest practical shift in the discipline, because the assumptions underneath disk
 forensics often don't hold: there may be no host at all, autoscaling destroys evidence on
-its own schedule, and identity records — sign-in logs, token issuance, role assumption
-chains — carry the story that process lists carry on-premise. The evidence model changes
+its own schedule, and identity records (sign-in logs, token issuance, role assumption
+chains) carry the story that process lists carry on-premise. The evidence model changes
 with the workload type, and each tier keeps different remains: a VM still yields
 snapshots and (with preparation) memory, a container leaves an image diff, serverless
 leaves only logs and artifacts, and SaaS leaves whatever the vendor decided to record.
@@ -97,7 +97,7 @@ work under pressure.
 
 ## Where this connects
 
-Acquisition sequence is constrained by [response operations](/dfir/incident-response/) —
+Acquisition sequence is constrained by [response operations](/dfir/incident-response/):
 containment and preservation compete, and the order matters. What can be recovered at all is
 set by [pipeline and architecture](/detection-eng/data-pipeline/) long beforehand.
 Extracted samples go to [malware analysis](/dfir/malware-analysis/), and the artifacts assemble

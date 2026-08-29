@@ -61,7 +61,7 @@ indivisible operation:
   or an atomic counter lets the datastore reject the second operation rather than relying on
   application timing.
 - **Locks and transactions** — `SELECT ... FOR UPDATE` or an application-level lock where a
-  compound operation genuinely cannot be expressed as one statement, accepting the throughput
+  compound operation cannot be expressed as one statement, accepting the throughput
   cost.
 - **Idempotency keys** — for request retries and webhooks, so a duplicate delivery is
   recognized and dropped rather than re-applied.

@@ -34,12 +34,12 @@ that changes the requirements entirely.
 
 The two properties that make backup survive a competent attacker:
 
-- **Immutable.** Write-once, delete-proof for a defined retention period, so a compromised
+- **Immutable:** write-once, delete-proof for a defined retention period, so a compromised
   credential — even an administrative one — cannot alter or delete the backup. Object-lock and
   equivalent features enforce it at the storage layer, below the identity that an intruder would
   compromise. This is the single most important ransomware-recovery control, because it removes
   the attacker's ability to destroy your recovery path even with full access.
-- **Air-gapped (or logically isolated).** Separated from the production environment so a
+- **Air-gapped (or logically isolated):** separated from the production environment so a
   compromise of production doesn't reach the backups. In cloud this is logical rather than
   physical — a separate [account](/cloud-infra/architecture-landing-zones/) with separate credentials and
   a one-way path — but the principle holds: the backup an intruder can reach from a compromised
@@ -90,7 +90,7 @@ that are easy to miss:
   templated them consistently. It doubles what has to be secured, not just what has to be run.
 - **Failover paths are trust relationships**, and the replication mechanism connecting regions
   is itself a target — a path between environments that an intruder can potentially ride.
-- **Consistency of controls.** The security value of failover depends on the standby region
+- **Consistency of controls:** the security value of failover depends on the standby region
   being held to the same standard as production. A weaker DR region is a softer way in to the
   same data, and "it's just DR" is how it drifts below production's controls.
 

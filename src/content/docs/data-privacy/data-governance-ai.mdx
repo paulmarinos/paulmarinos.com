@@ -1,6 +1,6 @@
 ---
 title: Data Governance for AI
-description: Training-data provenance and consent, PII in prompts and embeddings, model memorization and extraction, and the genuinely unsolved problem of deleting data baked into weights.
+description: Training-data provenance and consent, PII in prompts and embeddings, model memorization and extraction, and the unsolved problem of deleting data baked into weights.
 pillar: data-privacy
 contentType: deep-dive
 maturity: advanced
@@ -80,9 +80,9 @@ Models can memorize training data and reproduce it, which turns training data in
   means training on sensitive data creates a leak path that persists for the life of the model and
   can't be inspected away.
 
-## Deletion in the weights — the unsolved problem
+## Deletion in the weights: the unsolved problem
 
-The hardest problem in this pillar, and genuinely unsolved. When [right-to-erasure](/data-privacy/lifecycle-retention/)
+The hardest problem in this pillar, and unsolved. When [right-to-erasure](/data-privacy/lifecycle-retention/)
 or a retention limit requires deleting someone's data, and that data was baked into a model's
 weights, what does deletion even mean? The data is diffused across
 billions of parameters, influencing behavior without existing in any single row you could drop.
@@ -94,10 +94,10 @@ The current options are all unsatisfying, and honesty about that is the right po
 - **Machine unlearning** — techniques to remove specific data's influence without full retraining.
   An active research area, not yet a reliable production answer, and hard to *prove* to a regulator.
 - **Don't train on data you'll need to delete** — the [minimization](/data-privacy/privacy-engineering/)
-  answer, and the only truly reliable one: keep personal data out of training sets where erasure
+  answer, and the only reliable one: keep personal data out of training sets where erasure
   obligations apply, and the problem never arises.
 
-There's no clean solution today, which makes it a genuine open problem — and, like
+There's no clean solution today, which makes it an open problem — and, like
 [agentic identity](/iam/frameworks/), one worth understanding precisely because the tooling
 doesn't exist yet. The organizations training on personal data are mostly hoping the erasure
 request doesn't come, which is not a strategy.

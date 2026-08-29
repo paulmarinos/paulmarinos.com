@@ -33,18 +33,18 @@ enforced by mathematics instead of policy.
 
 ## The identity applications
 
-- **ZK-based authentication.** Proving possession of a credential without transmitting it,
+- **ZK-based authentication:** proving possession of a credential without transmitting it,
   leaving nothing to intercept, replay, or phish out of a log. Conceptually this is what
   well-designed challenge-response always wanted; ZK constructions make the guarantee
   formal.
-- **PAKE — password-authenticated key exchange.** Two parties derive a mutually
+- **PAKE — password-authenticated key exchange:** two parties derive a mutually
   authenticated session key from a password without the password crossing the wire.
   Modern instantiations (OPAQUE is the one to know) also keep the server from ever seeing
   the password at registration, so a server breach yields no crackable material and a
   network observer yields nothing at all. This is the quiet, deployable end of the ZK
   spectrum — it upgrades the oldest credential type we have without asking users to
   change anything.
-- **Verifiable credentials and selective disclosure.** The W3C Verifiable Credentials
+- **Verifiable credentials and selective disclosure:** the W3C Verifiable Credentials
   model plus BBS-style signatures let a holder present *one attribute* from a signed
   credential — over-18 from a driving license, employer from an employment credential —
   with the issuer's signature still verifying. Mobile driving licenses and the EU's

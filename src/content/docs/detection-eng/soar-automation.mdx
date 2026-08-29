@@ -53,19 +53,19 @@ wearing a costume. Fix the rule.
 
 Containment automation is defensible with real constraints:
 
-- **Scope limits.** Never isolate more than N hosts, or disable more than N accounts,
+- **Scope limits:** never isolate more than N hosts, or disable more than N accounts,
   without a human. A runaway playbook can do more damage in ninety seconds than the
   intrusion.
-- **Asset criticality checks.** Auto-isolate a developer laptop; never auto-isolate a domain
+- **Asset criticality checks:** auto-isolate a developer laptop; never auto-isolate a domain
   controller or production database. This requires the asset context that
   [the pipeline](/detection-eng/data-pipeline/) should be adding at ingest.
-- **Time-of-day awareness.** Automation that fires at 3am with nobody watching should be
+- **Time-of-day awareness:** automation that fires at 3am with nobody watching should be
   more conservative, not less.
-- **Reversibility by design.** Every containment action needs a documented, tested undo. An
+- **Reversibility by design:** every containment action needs a documented, tested undo. An
   isolation you cannot reverse quickly is an outage.
-- **Circuit breakers.** If a playbook triggers unusually often, stop it and page a human.
+- **Circuit breakers:** if a playbook triggers unusually often, stop it and page a human.
   The most likely cause is a broken detection, not an outbreak.
-- **Full audit trail.** Every automated action logged with the triggering alert and the
+- **Full audit trail:** every automated action logged with the triggering alert and the
   decision path — for [incident reconstruction](/dfir/) and for the postmortem when
   automation gets it wrong.
 
@@ -88,7 +88,7 @@ decision.
 
 ## Agent-assisted triage
 
-LLM-based triage is genuinely promising for the judgment-heavy, high-volume work that
+LLM-based triage is promising for the judgment-heavy, high-volume work that
 deterministic automation handles badly — summarizing an alert with its context, drafting a
 first-pass assessment, proposing next investigative steps.
 

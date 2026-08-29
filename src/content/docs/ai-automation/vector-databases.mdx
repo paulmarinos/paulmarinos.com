@@ -41,7 +41,7 @@ the vector database.
 
 ## Similarity metrics and index types
 
-**Metrics** — cosine similarity (angle, the usual default), dot product, Euclidean distance.
+**Metrics**: cosine similarity (angle, the usual default), dot product, Euclidean distance.
 Cosine dominates because it ignores magnitude and compares direction, which is usually what
 "semantic similarity" should mean. Match the metric to how the embeddings were trained; a
 mismatch quietly degrades everything.
@@ -87,7 +87,7 @@ whether answers are right.
 The honest guidance: **start with pgvector unless you have a reason not to.** Most "we need a
 vector database" is met by the database you already run, and adopting a specialized system
 before you've hit its limits adds operational cost for capability you aren't using. Reach for a
-dedicated store when scale, filtering, or latency genuinely demand it.
+dedicated store when scale, filtering, or latency demand it.
 
 ## Hybrid search
 
@@ -98,7 +98,7 @@ the fusion method (reciprocal rank fusion is the common, robust choice) matters.
 and security content — full of exact strings that must match — hybrid is frequently not
 optional, because the exact-match cases are the ones users least tolerate getting wrong.
 
-## Metadata filtering and multi-tenancy — where security lives
+## Metadata filtering and multi-tenancy: where security lives
 
 This is the part with direct security weight, and it's easy to get subtly wrong. Real systems
 filter vector search by metadata: this tenant, this classification, this date range, documents

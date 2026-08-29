@@ -22,7 +22,7 @@ security, because posture tools are very good at producing findings and much wor
 This is the substrate side of the boundary with [AppSec](/appsec/api-cloud-native/): §3.6
 owns the IaC and container scanning *tools*; this owns the posture *program* they feed.
 
-## CSPM and CNAPP — what they genuinely catch
+## CSPM and CNAPP: what they genuinely catch
 
 **CSPM** (Cloud Security Posture Management) continuously checks cloud configuration against
 policy: public buckets, over-permissive security groups, unencrypted volumes, disabled logging.
@@ -35,19 +35,19 @@ finds true problems.
 
 What they only *appear* to catch is where the honesty is needed:
 
-- **Findings without reachability.** A "critical" open security group on a host nothing exposes
+- **Findings without reachability:** a "critical" open security group on a host nothing exposes
   is colored critical without being critical, and the tool rarely knows the difference.
 - **Coverage that looks complete and isn't.** Tools cover the resource types and checks they
   implement; a gap in coverage looks identical to a clean result — the
   [no-coverage vs. no-data problem](/detection-eng/data-pipeline/) again.
-- **Volume mistaken for value.** Ten thousand findings is
+- **Volume mistaken for value:** ten thousand findings is
   usually a few hundred that matter buried in noise the tool can't rank — not ten thousand problems.
 
 The reframing: a posture tool is a finding *generator*, and its output is raw material for a
 program, not a to-do list. The tool is the cheap part; the program that turns its output into
 finite, prioritized work is the part that's actually hard.
 
-## IaC security — shift-left for the substrate
+## IaC security: shift-left for the substrate
 
 When infrastructure is [code](/cloud-infra/architecture-landing-zones/), its misconfigurations are
 catchable *before they exist*. The public bucket, the wildcard IAM policy, the missing
@@ -55,7 +55,7 @@ encryption flag — each is a reviewable line in a Terraform or Bicep file, find
 request that introduces it.
 
 The tooling (Checkov, tfsec, Terrascan) is [AppSec's](/appsec/api-cloud-native/), and the
-prize is the same misconfiguration [CSPM finds at runtime](#cspm-and-cnapp--what-they-genuinely-catch)
+prize is the same misconfiguration [CSPM finds at runtime](#cspm-and-cnapp-what-they-genuinely-catch)
 being found in the PR instead — cheaper, and before it's ever exposed. The honest limit is that
 IaC scanning only sees what's *in* the IaC: click-ops changes, drift, and anything provisioned
 outside the templates are invisible to it. That's precisely why it complements runtime posture
@@ -97,10 +97,10 @@ The defining challenge of the pillar, and the one that decides whether posture m
 or just generates guilt. Posture findings are a [prioritization problem](/threat-intel/risk-prioritization/)
 with exactly the structure of vulnerability triage, and the same solution:
 
-- **Reachability and exposure first.** A misconfiguration on an internet-facing,
+- **Reachability and exposure first:** a misconfiguration on an internet-facing,
   data-holding resource outranks the same finding on an isolated internal one — the
   [architecture](/cloud-infra/network-segmentation/) changes the severity.
-- **Exploitability, not just severity.** The tool's "critical" is a generic rating; your context
+- **Exploitability, not just severity:** the tool's "critical" is a generic rating; your context
   decides whether it's actually critical here.
 - **Suppress with discipline.** Accepted risks and known exceptions need an owner and an expiry,
   or the suppression list becomes its own [undocumented policy](/detection-eng/detection-quality/)

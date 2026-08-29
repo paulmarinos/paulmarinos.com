@@ -33,14 +33,14 @@ production, for reasons that are structural rather than bugs:
 - **The query and the answer live in different vector neighbourhoods.** A short question and the
   passage that answers it often don't embed close together — questions and answers are written
   differently.
-- **No notion of enough.** Naive RAG retrieves a fixed *k* whether the answer needs one chunk
+- **No notion of enough:** naive RAG retrieves a fixed *k* whether the answer needs one chunk
   or ten, and whether the corpus contains the answer at all. It will confidently synthesize
   from irrelevant chunks rather than say "not found."
 
 The through-line: retrieval quality is the ceiling on answer quality, and naive retrieval has a
 low ceiling.
 
-## Advanced RAG — what each technique actually fixes
+## Advanced RAG: what each technique actually fixes
 
 The advanced techniques are not a menu to apply wholesale; each targets a specific failure
 above.
@@ -61,7 +61,7 @@ above.
 
 The order of return-on-effort in practice is usually: reranking first, then hybrid search, then
 better chunking, then query transformation. Reach for query rewriting and HyDE when the
-mismatch is genuinely the problem, not as a default.
+mismatch is the problem, not as a default.
 
 ## Modular and agentic RAG
 
@@ -76,7 +76,7 @@ once, adapting to the query:
 
 This is [agent orchestration](/ai-automation/agent-orchestration/) applied to retrieval, and it trades
 latency and cost for the ability to handle queries a fixed pipeline can't. Use it when query
-variety is genuinely high; a single well-tuned pipeline beats an agentic one on a narrow
+variety is high; a single well-tuned pipeline beats an agentic one on a narrow
 domain.
 
 ## GraphRAG and knowledge graphs

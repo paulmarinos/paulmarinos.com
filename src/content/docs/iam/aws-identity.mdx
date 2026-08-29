@@ -77,10 +77,10 @@ is. The primitives that recur:
   to EC2, Lambda, or ECS, plus permission to launch that compute, means inheriting any role
   you can pass. It usually looks like a legitimate deployment permission, which is why it
   survives review.
-- **Policy manipulation.** `iam:CreatePolicyVersion`, `iam:AttachUserPolicy`, or editing an
+- **Policy manipulation:** `iam:CreatePolicyVersion`, `iam:AttachUserPolicy`, or editing an
   assumable role's trust — permission to change permissions is permission to grant yourself
   anything.
-- **Wildcard actions.** `Action: "*"` or `s3:*` on `Resource: "*"` grants far more than
+- **Wildcard actions:** `Action: "*"` or `s3:*` on `Resource: "*"` grants far more than
   intended and is the raw material most escalation chains start from.
 - **Unrotated access keys** as the initial foothold — the leaked credential that shouldn't
   still be valid.
@@ -99,7 +99,7 @@ to spot one privesc primitive, make it that one.
 - **Access Analyzer** finds resources shared outside the account and, more usefully, generates
   least-privilege policies from observed CloudTrail activity — least privilege derived from
   what was actually used, not guessed.
-- **Least privilege from CloudTrail.** The honest way to right-size a policy: grant broadly,
+- **Least privilege from CloudTrail:** the honest way to right-size a policy: grant broadly,
   observe real usage, then scope to it. Guessing the permission set up front produces either
   over-grant or a stream of access-denied tickets.
 

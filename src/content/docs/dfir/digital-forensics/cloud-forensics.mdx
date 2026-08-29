@@ -30,17 +30,17 @@ forensic reach is your side of the line, prepared in advance.
 Because most cloud evidence either exists ahead of time or never exists, the first
 "collection" happens months before any incident:
 
-- **Logging that defaults off, turned on.** Data-plane events — object reads, database
+- **Logging that defaults off, turned on:** data-plane events — object reads, database
   queries, secret accesses — are unlogged by default on every provider. If the incident
   question is "what did they take?", this is the log that answers it, and enabling it
   retroactively recovers nothing.
-- **Retention outliving detection.** Dwell times regularly exceed default log retention;
+- **Retention outliving detection:** dwell times regularly exceed default log retention;
   the [pipeline decisions](/detection-eng/data-pipeline/) about what ships to long-term
   storage are forensic-scope decisions wearing a cost hat.
-- **A pre-provisioned responder path.** An IR role with cross-account read and snapshot
+- **A pre-provisioned responder path:** an IR role with cross-account read and snapshot
   rights, created in calm conditions — because requesting admin access during an incident
   is slow, loud, and itself a change to the environment under investigation.
-- **An evidence account.** A locked-down destination with object immutability, where
+- **An evidence account:** a locked-down destination with object immutability, where
   snapshots and exports land with hashes and acquisition metadata attached —
   [chain of custody](/dfir/evidence-legal/) that survives hostile review, built once.
 

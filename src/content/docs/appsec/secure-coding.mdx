@@ -58,7 +58,7 @@ which is a language-level control rather than a discipline you have to sustain.
 The behavior when nobody made a decision should be the safe behavior, because most code
 paths are the ones nobody thought about.
 
-- **Deny by default.** An [authorization](/iam/) check that grants access unless a rule
+- **Deny by default:** an [authorization](/iam/) check that grants access unless a rule
   denies it fails open — a missing rule becomes access. Reverse it: deny unless a rule
   grants.
 - **Fail closed.** When a security check errors, the safe result is denial. A `try/except`

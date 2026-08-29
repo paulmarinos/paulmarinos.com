@@ -78,19 +78,19 @@ than the acronym on the datasheet.
 The strongest position in this space is that the best machine credential is one that
 does not exist. In rough order of leverage:
 
-- **Short-lived by default.** Every provider now has a native mechanism — STS roles,
+- **Short-lived by default:** every provider now has a native mechanism — STS roles,
   managed identities, service account impersonation — that replaces a stored key with a
   platform-issued token measured in minutes. The per-provider pages cover the mechanics;
   the program decision is making these the default and treating every exported long-lived
   key as a finding with a deadline.
-- **OIDC workload identity federation.** The
+- **OIDC workload identity federation:** the
   [CI-to-cloud pattern](/appsec/cicd-security/) generalized: an external workload proves
   its identity with a token attested by its own platform and exchanges it for short-lived
   cloud credentials. No stored secret exists to leak, which retires the entire
   credential-theft class for that path.
 - **SPIFFE/SPIRE** for the platform-neutral case: workload identity issued on
   attestation of what the workload *is* and where it runs, solving the
-  bottom-turtle problem — the credential you'd otherwise need in order to fetch the
+  bottom-turtle problem — the credential you'd otherwise need to fetch the
   first credential.
 - **Brokered dynamic credentials** where federation can't reach: a vault minting
   per-use database or API credentials with TTLs, so even the legacy tail stops

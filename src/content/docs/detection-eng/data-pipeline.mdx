@@ -43,15 +43,15 @@ control plane telemetry buy more detection than anything else per gigabyte.
 
 Cloud logging has traps that are structural rather than incidental:
 
-- **Control plane vs. data plane.** CloudTrail management events are on by default; S3 object-
+- **Control plane vs. data plane:** CloudTrail management events are on by default; S3 object-
   level access is not. The gap between "we log CloudTrail" and "we can see who read the
   bucket" has surprised many teams mid-incident.
-- **Regional and per-account scope.** Trails configured per region or per account leave the
+- **Regional and per-account scope:** trails configured per region or per account leave the
   rest silent. Organization-wide configuration is a
   [landing zone decision](/cloud-infra/), not a SOC one.
-- **Retention vs. queryability.** Logs archived to cheap storage are retained, not
+- **Retention vs. queryability:** logs archived to cheap storage are retained, not
   available. During an incident the difference matters enormously.
-- **Latency.** Some sources are near-real-time, some batch on tens of minutes. Rules with
+- **Latency:** some sources are near-real-time, some batch on tens of minutes. Rules with
   time-window logic need to know which.
 
 ## Normalization
@@ -89,7 +89,7 @@ detection dies quietly.
 
 Safe reductions: dropping duplicate fields, verbose debug logging, and health-check noise;
 routing high-volume low-value data to cheap storage while keeping it queryable; sampling
-genuinely repetitive events.
+repetitive events.
 
 Dangerous reductions: dropping fields "nobody uses" — someone's rule uses them; sampling
 authentication events, where the rare event *is* the signal; and shortening retention below

@@ -67,17 +67,17 @@ system of record, and an unambiguous owner.
 
 ## Anti-patterns
 
-- **Traffic-light theater.** Red/amber/green thresholds set to make the current state amber
+- **Traffic-light theater:** red/amber/green thresholds set to make the current state amber
   are the most common chart in security and the least informative. The colors encode a
   policy decision that nobody wrote down.
-- **Risk quadrants with unlabeled axes.** "Likelihood × impact" with no units, no scale,
+- **Risk quadrants with unlabeled axes:** "Likelihood × impact" with no units, no scale,
   and dots placed by consensus. It looks quantitative and is not.
-- **3D anything.** Perspective distorts the encoding you're relying on.
-- **Dual y-axes.** Two scales, one plot area, any correlation you like depending on where
+- **3D anything:** perspective distorts the encoding you're relying on.
+- **Dual y-axes:** two scales, one plot area, any correlation you like depending on where
   you put the baselines.
-- **Truncated y-axes on counts.** Fine for indexed series, misleading for volumes.
-- **Rainbow palettes for ordered data.** Use a sequential ramp, so "more" looks like more.
-- **Precision theater.** "Risk score 73.4" from inputs graded high/medium/low.
+- **Truncated y-axes on counts:** fine for indexed series, misleading for volumes.
+- **Rainbow palettes for ordered data:** use a sequential ramp, so "more" looks like more.
+- **Precision theater:** "Risk score 73.4" from inputs graded high/medium/low.
 
 The unifying failure: charts that cannot be wrong. If no possible dataset would change the
 picture, it is not showing you anything.

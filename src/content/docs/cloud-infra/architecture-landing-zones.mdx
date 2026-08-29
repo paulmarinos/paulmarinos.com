@@ -29,11 +29,11 @@ in — *if* the accounts are drawn along the right lines.
 
 The lines that matter:
 
-- **Environment separation.** Production, staging, and development in separate accounts, so a
+- **Environment separation:** production, staging, and development in separate accounts, so a
   dev mistake can't reach production data. The most basic and most frequently violated.
-- **Blast-radius isolation.** The high-value workload — the one holding customer data — in its
+- **Blast-radius isolation:** the high-value workload — the one holding customer data — in its
   own account with its own controls, so compromising something adjacent doesn't reach it.
-- **Blast-radius for identity.** This is where account structure and [IAM](/iam/aws-identity/)
+- **Blast-radius for identity:** this is where account structure and [IAM](/iam/aws-identity/)
   meet: a smaller account is a smaller set of things a compromised role can touch. Structure
   shrinks what an identity mistake can reach.
 
@@ -55,7 +55,7 @@ The hierarchy exists so policy can be applied at the right altitude — to all o
 the whole organization — rather than account by account, where it drifts. Structure the tree to
 match how you want to apply guardrails, because the tree *is* the unit of policy.
 
-## Org-level guardrails — architecture, not identity
+## Org-level guardrails: architecture, not identity
 
 This is the boundary with [IAM](/iam/aws-identity/) worth being precise about, because both
 pillars touch policy. **Identity policy** (§2) decides what a principal can do. **Org-level

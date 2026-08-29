@@ -79,7 +79,7 @@ Anything that clears all four is an incident waiting for a date, not a prioritiz
 
 ### Where quantification helps, and where it doesn't
 
-FAIR and loss-exceedance curves are genuinely useful at portfolio level — deciding between
+FAIR and loss-exceedance curves are useful at portfolio level — deciding between
 funding an IAM program and an AppSec one. They are usually a poor fit for ranking
 individual findings, because the input uncertainty swamps the difference between finding
 #300 and finding #700. Use quantification for budget arguments and ordinal methods for
@@ -87,15 +87,15 @@ queues.
 
 ## Common failure modes
 
-- **Averaging scores.** Combining CVSS and EPSS into a blended number destroys the
+- **Averaging scores:** combining CVSS and EPSS into a blended number destroys the
   information that made them useful separately.
-- **Re-scoring everything by hand.** If prioritization costs more analyst time than
+- **Re-scoring everything by hand:** if prioritization costs more analyst time than
   remediation saves, it has failed regardless of accuracy.
-- **Treating absence of KEV as safety.** It's a catalog of *confirmed* exploitation, not a
+- **Treating absence of KEV as safety:** it's a catalog of *confirmed* exploitation, not a
   complete one.
-- **Never revisiting.** EPSS moves daily. A queue ordered once is a snapshot presented as a
+- **Never revisiting:** EPSS moves daily. A queue ordered once is a snapshot presented as a
   policy.
-- **Prioritizing without capacity data.** You cannot tell whether a model works without
+- **Prioritizing without capacity data:** you cannot tell whether a model works without
   knowing how many fixes per quarter the organization actually lands.
 
 ## Why this sits in Threat Intelligence

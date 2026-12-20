@@ -22,10 +22,28 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      # Maintenance switch: set the repository variable MAINTENANCE to "true"
+      # (Settings -> Secrets and variables -> Actions -> Variables), then re-run
+      # this workflow. Pages stays enabled, so the custom domain and its
+      # certificate are untouched; only the published content changes.
       - name: Install, build, and upload site
+        if: vars.MAINTENANCE != 'true'
         uses: withastro/action@v3
         with:
           node-version: 22
+      - name: Assemble under-construction page
+        if: vars.MAINTENANCE == 'true'
+        run: |
+          mkdir -p _maintenance
+          cp maintenance/index.html _maintenance/index.html
+          # Same page for every old URL (served with a 404 status).
+          cp maintenance/index.html _maintenance/404.html
+          cp public/CNAME public/favicon.svg _maintenance/
+      - name: Upload under-construction page
+        if: vars.MAINTENANCE == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _maintenance
 
   deploy:
     needs: build

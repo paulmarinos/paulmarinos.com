@@ -782,3 +782,11 @@ html[data-has-sidebar] {
 		white-space: pre-line;
 	}
 }
+
+/*
+ * Prev/next arrows beside the page title (theme-black's PageTitle). Hidden for
+ * now; the prev/next links at the bottom of the page are unaffected.
+ */
+.page-title .nav-buttons {
+	display: none;
+}

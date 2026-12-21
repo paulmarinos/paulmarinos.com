@@ -786,7 +786,11 @@ html[data-has-sidebar] {
 /*
  * Prev/next arrows beside the page title (theme-black's PageTitle). Hidden for
  * now; the prev/next links at the bottom of the page are unaffected.
+ * `visibility: hidden` rather than `display: none`: the buttons' row sets the
+ * space between the title and the content, and removing them from the layout
+ * collapsed it. Hidden this way they keep their space but cannot be clicked,
+ * focused or read by screen readers.
  */
 .page-title .nav-buttons {
-	display: none;
+	visibility: hidden;
 }

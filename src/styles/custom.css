@@ -133,6 +133,31 @@
 }
 
 /*
+ * Phone heading scale (below 40rem). The rebasing above starts at 40rem, so
+ * phones kept the theme's sizes: 16px body against a 20px medium-weight h2
+ * (1.25x), and headings barely separated from the prose under them. This keeps
+ * roughly desktop's 1.5x ratio. Line-heights again track the heading wrappers.
+ */
+@media (max-width: 39.99rem) {
+	h1#_top {
+		font-size: 1.875rem;
+		line-height: 2.375rem;
+	}
+
+	.sl-markdown-content h2,
+	.sl-markdown-content .sl-heading-wrapper.level-h2 {
+		font-size: 1.5rem;
+		line-height: 2rem;
+	}
+
+	.sl-markdown-content h3,
+	.sl-markdown-content .sl-heading-wrapper.level-h3 {
+		font-size: 1.25rem;
+		line-height: 1.75rem;
+	}
+}
+
+/*
  * Mobile horizontal-overflow guard.
  *
  * Symptom: on a phone the page loaded already scrolled sideways, forcing a
@@ -639,11 +664,18 @@ html[data-has-sidebar] {
 .sl-markdown-content .threads-list dt {
 	/* Body text here is 19px (see the :is(p, li, dt, dd, ...) rule above), so the
 	   title has to clear that rather than the theme's 1rem. */
-	font-size: 1.375rem;
+	font-size: 1.25rem;
 	font-weight: 600;
 	line-height: 1.4;
 	letter-spacing: -0.01em;
 	color: var(--foreground, var(--sl-color-white));
+}
+
+/* On phones, below the 24px section heading that introduces the list. */
+@media (max-width: 39.99rem) {
+	.sl-markdown-content .threads-list dt {
+		font-size: 1.125rem;
+	}
 }
 
 .sl-markdown-content .threads-list dt:not(:first-child) {
@@ -662,4 +694,72 @@ html[data-has-sidebar] {
 	margin: 0.35rem 0 0;
 	padding: 0;
 	color: var(--muted-foreground, var(--sl-color-gray-3));
+}
+
+/*
+ * "Paul Marinos" / "<Section> home" links added to the top of the mobile menu
+ * (addHomeLinks in src/components/Banner.astro). They borrow a menu link's
+ * scoped classes when the page has one, but pages outside a section have an
+ * empty menu, so the theme's .mobile-nav-links rules are restated here.
+ */
+.mobile-nav [data-home-links] .mobile-nav-links,
+.mobile-nav [data-home-links] > div {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+}
+
+.mobile-nav [data-home-links] a {
+	font-size: 1.25rem;
+	line-height: 1.75rem;
+	font-weight: 500;
+	color: var(--foreground);
+	text-decoration: none;
+}
+
+/*
+ * Root page: the "About me" card spans the width under the two collection
+ * cards, with the same gap the card grid uses between rows.
+ */
+.sl-markdown-content .root-about {
+	margin-top: 1.5rem;
+}
+
+/* Outlined rather than filled: a step down from the two collection cards. */
+.sl-markdown-content .root-about .sl-link-card {
+	background-color: transparent;
+	box-shadow: inset 0 0 0 1px var(--border, var(--sl-color-hairline));
+}
+
+.sl-markdown-content .root-about .sl-link-card:hover {
+	background-color: var(--code-background);
+}
+
+/* Space between the hero line and the cards, which otherwise sit right under it. */
+.sl-markdown-content .root-cards {
+	margin-top: 4rem;
+}
+
+/*
+ * No anchor-link icons beside headings. Phones have no hover, so Starlight shows
+ * them permanently there, where they read as clutter; hidden on desktop too.
+ * Hidden here rather than with `markdown.headingLinks: false`, which also stops
+ * starlight-links-validator seeing heading anchors and fails every #section
+ * link on the site. The anchors themselves still work, and the table of
+ * contents still links to each section.
+ */
+.sl-markdown-content .sl-anchor-link {
+	display: none;
+}
+
+/*
+ * Section home pages: the same, larger space above every section, the first
+ * ("The premise", "The thesis") included, which also matches the gap above the
+ * root page's cards. 4rem lands as a ~42px visible gap: about 22px of the
+ * margin is absorbed by the heading's own line box. The default 48px left only
+ * ~26px, so the first section stood apart from the rest.
+ */
+[data-has-hero] .sl-markdown-content > .sl-heading-wrapper.level-h2,
+[data-has-hero] .sl-markdown-content > h2 {
+	margin-top: 4rem;
 }

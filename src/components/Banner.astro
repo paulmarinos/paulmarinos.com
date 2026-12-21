@@ -104,8 +104,77 @@ import Default from '@astrojs/starlight/components/Banner.astro';
 		});
 	}
 
-	enhanceMobileNav();
+	/**
+	 * Puts "Paul Marinos" (the site root) and "<Section>" (its home) at the top of the
+	 * mobile menu. On desktop the header title carries both links, but the theme
+	 * hides the title below 64rem, and the menu renders only the pillar groups,
+	 * so on a phone neither page was reachable. The links are read from the
+	 * header title, which stays in the DOM while hidden: split into two links by
+	 * the inline script above, or a single "Paul Marinos / <Section>" link
+	 * without it. Pages outside any section get only the root link, and the root
+	 * page itself gets nothing.
+	 */
+	function addHomeLinks() {
+		const content = document.querySelector('.mobile-nav-content');
+		if (!content || content.querySelector('[data-home-links]')) return;
+
+		let links: { href: string; label: string }[] = [];
+		const split = document.querySelectorAll<HTMLAnchorElement>('.site-title-split a');
+		if (split.length === 2) {
+			links = [
+				{ href: split[0].getAttribute('href') ?? '/', label: split[0].textContent ?? '' },
+				{ href: split[1].getAttribute('href') ?? '/', label: split[1].textContent ?? '' },
+			];
+		} else {
+			const title = document.querySelector<HTMLAnchorElement>('a.site-title');
+			if (!title) return;
+			const parts = (title.textContent ?? '').split(' / ');
+			if (parts.length === 2) {
+				links = [
+					{ href: import.meta.env.BASE_URL, label: parts[0].trim() },
+					{ href: title.getAttribute('href') ?? '/', label: parts[1].trim() },
+				];
+			} else if (location.pathname !== import.meta.env.BASE_URL) {
+				// A page outside any section (e.g. /about/): just the way back to the root.
+				links = [{ href: import.meta.env.BASE_URL, label: (title.textContent ?? '').trim() }];
+			} else {
+				return;
+			}
+		}
+
+		// Borrow a real menu link's classes so the theme's scoped styles apply. The
+		// first .mobile-nav-links is the theme's empty (hidden) navbar section, so
+		// look for a link rather than a list.
+		const sampleLink = content.querySelector('.mobile-nav-links a');
+		const sample = sampleLink?.parentElement;
+
+		const section = document.createElement('div');
+		section.className = sample?.parentElement?.className ?? 'mobile-nav-section';
+		section.removeAttribute('data-collapsible');
+		section.setAttribute('data-home-links', '');
+
+		const list = document.createElement('div');
+		list.className = sample?.className ?? 'mobile-nav-links';
+
+		for (const { href, label } of links) {
+			const a = document.createElement('a');
+			a.href = href;
+			a.textContent = label;
+			if (sampleLink) a.className = sampleLink.className;
+			list.append(a);
+		}
+
+		section.append(list);
+		content.prepend(section);
+	}
+
+	function enhance() {
+		enhanceMobileNav();
+		addHomeLinks();
+	}
+
+	enhance();
 	// Astro's prefetch/back-forward cache can restore a page without re-running
 	// module scripts; re-run on restore so the menu is never left un-upgraded.
-	window.addEventListener('pageshow', enhanceMobileNav);
+	window.addEventListener('pageshow', enhance);
 </script>

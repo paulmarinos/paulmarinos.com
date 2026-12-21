@@ -14,8 +14,17 @@ Personal site for paulmarinos.com — Astro + Starlight, deployed to GitHub Page
   `src/starlightRouteData.ts`). The header reads "Paul Marinos / <Section>", set through
   route data (`siteTitle`, `siteTitleHref`) rather than a component override; Starlight
   renders that as one link to the section's home, and an inline script in `Banner.astro`
-  splits it before first paint into "Paul Marinos" -> site root and "<Section>" -> section home. The theme's mobile menu renders only groups, so the "<Section> home"
-  sidebar link shows on desktop only; the header title covers mobile.
+  splits it before first paint into "Paul Marinos" -> site root and "<Section>" -> section home. The theme hides that title below
+  64rem, and its mobile menu renders only groups (so the "<Section>" sidebar link is
+  desktop-only too); `addHomeLinks` in `Banner.astro` therefore prepends "Paul Marinos" and
+  "<Section>" to the mobile menu, read from the header title, which stays in the DOM
+  while hidden.
+- **Root-level pages belong to no section.** `index.mdx` (the chooser, with a short bio) and
+  `about.mdx` (the person-level About, shared by both sections) sit outside both sections:
+  the middleware only treats ids listed in `SECTION_TITLES` as sections, so these get no
+  sidebar and no section title. Both carry `sitemap: { include: false }`, because each
+  links into both sections and would otherwise bridge their graphs. Each section keeps its
+  own method page: `philosophy/about.mdx` ("About this inquiry") and `cybersecurity/about.mdx`.
 - **`site-structure.md`** is the content architecture of the cybersecurity section and the
   source of truth for what gets written there. Read it before adding content.
 - **Cybersecurity has ten pillars**, each a directory under `src/content/docs/cybersecurity/`:

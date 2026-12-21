@@ -32,8 +32,7 @@ const sections = [
 			{ label: 'Incident Response & Digital Forensics', dir: 'dfir', color: 'nodeColor9' },
 			{ label: 'Data Security & Privacy Engineering', dir: 'data-privacy', color: 'nodeColorExternal' },
 		],
-		// Tagged in the graph but given no colour, so they read as outside the pillars.
-		extraTags: ['essays'],
+		extraTags: [],
 		extraSidebar: [],
 	},
 	{
@@ -176,10 +175,10 @@ export default defineConfig({
 							]),
 						),
 						// Tag each page with its pillar so the graph can be filtered.
-						// Essays get a tag but no styleRule: the colour slots are
-						// exhausted at ten (see the pillars table), and the default
-						// node colour marks them as deliberately outside the palette —
-						// same treatment as the threads.
+						// A section's `extraTags` (e.g. philosophy's library and threads)
+						// get a tag but no styleRule: the colour slots are exhausted at
+						// ten (see the sections table), and the default node colour marks
+						// them as deliberately outside the palette.
 						tagRules: Object.fromEntries([
 							...pillars.map(({ dir, path }) => [dir, [`${path}/**`, `**/${path}/**`]]),
 							...sections.flatMap((section) =>
@@ -218,10 +217,10 @@ export default defineConfig({
 			lastUpdated: true,
 			// Every section's pillars, each section headed by a link to its own home.
 			// src/starlightRouteData.ts keeps only the current section's entries.
-			// `essays/` and `threads/` are deliberately absent, surfaced through the
+			// `threads/` (and the library) are deliberately absent, surfaced through the
 			// section homepage, search, the graph and backlinks instead.
 			sidebar: sections.flatMap((section) => [
-				{ label: `${section.label} home`, link: `/${section.dir}/` },
+				{ label: section.label, link: `/${section.dir}/` },
 				...section.pillars.map(({ label, dir }) => ({
 					label,
 					collapsed: true,

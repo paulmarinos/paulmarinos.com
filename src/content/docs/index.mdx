@@ -1,17 +1,20 @@
 ---
 title: Paul Marinos
-description: Public working notes by Paul Marinos, on cybersecurity and philosophy.
+description: My public working notes on philosophy and cybersecurity.
 contentType: landing
 template: splash
 # Kept out of the graph: the chooser links to every section home, so it would
 # appear as a node in each section's map and bridge sections that never link.
 sitemap:
   include: false
+lastUpdated: false
 hero:
-  tagline: My public working notes, kept as separate collections.
+  title: Paul Marinos
 ---
 
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+<div class="root-cards">
 
 <CardGrid>
 	<LinkCard
@@ -22,6 +25,12 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 	<LinkCard
 		title="Philosophy"
 		href="/philosophy/"
-		description="An ongoing inquiry into the nature of human understanding, the limits of its representation, and the place of technology in intellectual life."
+		description="Ten inquiries into human understanding and its representation."
 	/>
 </CardGrid>
+
+</div>
+
+<div class="root-about">
+	<LinkCard title="About me" href="/about/" description="My background and research interests." />
+</div>

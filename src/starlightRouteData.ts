@@ -83,8 +83,9 @@ export const onRequest = defineRouteMiddleware((context) => {
 
 	// Content ids look like `cybersecurity/iam`, and a section's own home page is
 	// just `philosophy` (Starlight drops `/index`); the site root is `index`.
+	// Only the known sections count: root-level pages such as `about` belong to none.
 	const first = route.entry.id.split('/')[0];
-	const section = first && first !== 'index' ? first : undefined;
+	const section = first && first in SECTION_TITLES ? first : undefined;
 
 	if (!section) {
 		route.sidebar = [];

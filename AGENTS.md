@@ -19,12 +19,13 @@ Personal site for paulmarinos.com — Astro + Starlight, deployed to GitHub Page
   desktop-only too); `addHomeLinks` in `Banner.astro` therefore prepends "Paul Marinos" and
   "<Section>" to the mobile menu, read from the header title, which stays in the DOM
   while hidden.
-- **Root-level pages belong to no section.** `index.mdx` (the chooser, with a short bio) and
+- **Root-level pages belong to no section.** `index.mdx` (the chooser: three cards) and
   `about.mdx` (the person-level About, shared by both sections) sit outside both sections:
   the middleware only treats ids listed in `SECTION_TITLES` as sections, so these get no
   sidebar and no section title. Both carry `sitemap: { include: false }`, because each
-  links into both sections and would otherwise bridge their graphs. Each section keeps its
-  own method page: `philosophy/about.mdx` ("About this inquiry") and `cybersecurity/about.mdx`.
+  links into both sections and would otherwise bridge their graphs. `about.mdx` and
+  `philosophy/about.mdx` carry the same text by request, so edit both together;
+  `cybersecurity/about.mdx` keeps that collection's own method.
 - **`site-structure.md`** is the content architecture of the cybersecurity section and the
   source of truth for what gets written there. Read it before adding content.
 - **Cybersecurity has ten pillars**, each a directory under `src/content/docs/cybersecurity/`:

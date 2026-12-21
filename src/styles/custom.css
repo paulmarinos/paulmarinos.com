@@ -763,3 +763,16 @@ html[data-has-sidebar] {
 [data-has-hero] .sl-markdown-content > h2 {
 	margin-top: 4rem;
 }
+
+/*
+ * Collection home headings ("Paul Marinos / Philosophy") carry a newline before
+ * the "/" in their hero title. Below 40rem it is honoured, so both always wrap
+ * as "Paul Marinos" over "/ <Section>"; left to the width, the shorter
+ * Philosophy heading fit on one line on wider phones while Cybersecurity
+ * wrapped. Above 40rem the newline collapses to a space.
+ */
+@media (max-width: 39.99rem) {
+	.hero h1 {
+		white-space: pre-line;
+	}
+}

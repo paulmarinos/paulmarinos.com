@@ -26,13 +26,17 @@ import { getCollection } from 'astro:content';
 const entry = Astro.locals.starlightRoute?.entry;
 const related: string[] = entry?.data?.relatedTo ?? [];
 const pillar: string | undefined = entry?.data?.pillar;
+// `relatedTo` slugs are relative to the article's own section
+// (`iam/aws-identity` inside cybersecurity/), so moving a whole section
+// never touches its frontmatter. Content ids look like `cybersecurity/iam/index`.
+const section = entry?.id.split('/')[0];
 
 const base = import.meta.env.BASE_URL.endsWith('/')
 	? import.meta.env.BASE_URL
 	: `${import.meta.env.BASE_URL}/`;
 
 // Map content ids to titles so links read as article names, not slugs.
-// Content ids look like `iam/index` or `threat-intel/report-writing`.
+// Content ids look like `cybersecurity/iam/index`.
 const titles = new Map<string, string>();
 if (related.length > 0) {
 	for (const doc of await getCollection('docs')) {
@@ -42,18 +46,19 @@ if (related.length > 0) {
 
 const items = related.map((slug) => {
 	const key = slug.replace(/^\/+|\/+$/g, '');
-	const label = titles.get(key);
+	const id = `${section}/${key}`;
+	const label = titles.get(id);
 
 	if (label === undefined) {
 		throw new Error(
 			`[relatedTo] "${entry?.id ?? 'unknown page'}" links to "${slug}", which does not exist. ` +
-				`Expected a docs entry with id "${key}" or "${key}/index". ` +
+				`Expected a docs entry with id "${id}" or "${id}/index". ` +
 				`Fix the slug or write the target before referencing it.`,
 		);
 	}
 
 	return {
-		href: `${base}${key}/`,
+		href: `${base}${id}/`,
 		label,
 		crossPillar: !pillar || !key.startsWith(`${pillar}/`),
 	};

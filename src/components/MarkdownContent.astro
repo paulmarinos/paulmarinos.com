@@ -1,0 +1,29 @@
+---
+/**
+ * MarkdownContent override: shows a page's writing-status label (`status` in
+ * frontmatter, see WRITING_STATUS in src/content.config.ts) directly under the
+ * page title. PageTitle itself belongs to starlight-theme-black, so the label
+ * goes at the top of the content instead.
+ *
+ * The label links to the explanation on the library page; `.writing-status` is
+ * in ignoreLinksInSelectors (astro.config.mjs) so that link does not turn every
+ * labelled page into a graph neighbour of the library.
+ */
+import Default from '@astrojs/starlight/components/MarkdownContent.astro';
+import { WRITING_STATUS } from '../content.config';
+
+const key = Astro.locals.starlightRoute?.entry?.data?.status as keyof typeof WRITING_STATUS | undefined;
+const status = key ? WRITING_STATUS[key] : undefined;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+
+{
+	status && (
+		<p class="writing-status not-content">
+			<a href={`${base}philosophy/library/#writing-status`} title={status.meaning}>
+				{status.label}
+			</a>
+		</p>
+	)
+}
+<Default><slot /></Default>

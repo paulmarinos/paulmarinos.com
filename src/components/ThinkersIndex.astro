@@ -1,0 +1,47 @@
+---
+/**
+ * The thinkers index: thinkers grouped by area, each name linking to its entry
+ * once a library entry with entryType `thinker` and the same title exists.
+ * Thinker entries written but not listed in any area appear under "Other", so
+ * the index never falls behind the library.
+ */
+import { getCollection } from 'astro:content';
+
+interface Props {
+	areas: [string, string[]][];
+}
+
+const { areas } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+
+const written = new Map(
+	(await getCollection('docs'))
+		.filter((doc) => doc.data.contentType === 'library' && doc.data.entryType === 'thinker')
+		.map((doc) => [doc.data.title, `${base}${doc.id.replace(/\/index$/, '')}/`]),
+);
+
+const listed = new Set(areas.flatMap(([, names]) => names));
+const other = [...written.keys()].filter((name) => !listed.has(name)).sort();
+const rows: [string, string[]][] = other.length > 0 ? [...areas, ['Other', other]] : areas;
+---
+
+<table>
+	<thead>
+		<tr><th>Area</th><th>Thinkers</th></tr>
+	</thead>
+	<tbody>
+		{rows.map(([area, names]) => (
+			<tr>
+				<td>{area}</td>
+				<td>
+					{names.map((name, i) => (
+						<>
+							{written.has(name) ? <a href={written.get(name)}>{name}</a> : name}
+							{i < names.length - 1 && ', '}
+						</>
+					))}
+				</td>
+			</tr>
+		))}
+	</tbody>
+</table>

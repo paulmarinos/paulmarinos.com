@@ -1,0 +1,15 @@
+---
+/** The writing-status labels and what each means, from WRITING_STATUS. */
+import { WRITING_STATUS } from '../content.config';
+---
+
+<table>
+	<thead>
+		<tr><th>Label</th><th>Meaning</th></tr>
+	</thead>
+	<tbody>
+		{Object.values(WRITING_STATUS).map(({ label, meaning }) => (
+			<tr><td>{label}</td><td>{meaning}</td></tr>
+		))}
+	</tbody>
+</table>

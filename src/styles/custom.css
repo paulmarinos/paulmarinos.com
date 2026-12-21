@@ -391,7 +391,10 @@ html[data-has-sidebar] {
 
 .slsg-landing-graph {
 	--slsg-graph-width: 100%;
-	--slsg-graph-height: 24rem;
+	/* A section home links to every pillar, so its map is the largest; the graph
+	   zooms out to fit (patched simulator.ts) and the extra height means it has to
+	   shrink less. */
+	--slsg-graph-height: 32rem;
 	display: block;
 	margin-top: 1rem;
 }
@@ -557,4 +560,106 @@ html[data-has-sidebar] {
 
 .report-error a:hover {
 	color: var(--foreground, var(--sl-color-white));
+}
+
+/*
+ * Writing-status label (src/components/MarkdownContent.astro), under the page
+ * title on philosophy pages. Same pill as `.related-cross`.
+ */
+.writing-status {
+	margin: 0 0 1.5rem;
+}
+
+.writing-status a {
+	display: inline-block;
+	font-size: 0.7rem;
+	letter-spacing: 0.03em;
+	text-transform: uppercase;
+	padding: 0.15rem 0.5rem;
+	border-radius: 999px;
+	border: 1px solid var(--sl-color-hairline, var(--border));
+	color: var(--muted-foreground, var(--sl-color-gray-3));
+	text-decoration: none;
+}
+
+.writing-status a:hover {
+	color: inherit;
+}
+
+/*
+ * Header title split into "Paul Marinos" and the section, two links
+ * (see the inline script in src/components/Banner.astro).
+ */
+.site-title-split {
+	gap: 0.5em;
+}
+
+.site-title-split a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.site-title-split a:hover {
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+.site-title-separator {
+	color: var(--muted-foreground, var(--sl-color-gray-3));
+	font-weight: 400;
+}
+
+/*
+ * Link cards (pillar/inquiry cards on the section home pages). The theme sets
+ * the title at the same 0.875rem as the description, which leaves long
+ * descriptions (the philosophy inquiries run to four or five lines) without a
+ * visible heading. Larger, heavier title and more space before the description.
+ * Unlayered, so this beats the theme's `@layer black` rules.
+ */
+.sl-markdown-content .sl-link-card .stack {
+	gap: 0.5rem;
+}
+
+.sl-markdown-content .sl-link-card .title {
+	font-size: 1.125rem;
+	font-weight: 600;
+	line-height: 1.4;
+	letter-spacing: -0.01em;
+}
+
+/*
+ * "The common threads" on the section home pages: a <dl> so each thread's
+ * title sits on its own line above its description. As a bold-lead list item
+ * the title ran into the description at the same size and was hard to pick out.
+ */
+.sl-markdown-content .threads-list {
+	margin-top: 1.5rem;
+}
+
+.sl-markdown-content .threads-list dt {
+	/* Body text here is 19px (see the :is(p, li, dt, dd, ...) rule above), so the
+	   title has to clear that rather than the theme's 1rem. */
+	font-size: 1.375rem;
+	font-weight: 600;
+	line-height: 1.4;
+	letter-spacing: -0.01em;
+	color: var(--foreground, var(--sl-color-white));
+}
+
+.sl-markdown-content .threads-list dt:not(:first-child) {
+	margin-top: 2.5rem;
+}
+
+.sl-markdown-content .threads-list dt a {
+	/* The site's 19px text rule also targets links inside dt; take the title's size. */
+	color: inherit;
+	font-size: inherit;
+	font-weight: inherit;
+	line-height: inherit;
+}
+
+.sl-markdown-content .threads-list dd {
+	margin: 0.35rem 0 0;
+	padding: 0;
+	color: var(--muted-foreground, var(--sl-color-gray-3));
 }

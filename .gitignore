@@ -26,3 +26,5 @@ for-your-review.md
 # External reference material (copyrighted works) — never commit to this public repo
 sources/
 drafts/
+
+/private/

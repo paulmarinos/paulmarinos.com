@@ -1,134 +1,27 @@
 ---
 title: Paul Marinos
-description: Threat intelligence, identity, application security, GRC, penetration testing, AI engineering, detection engineering, cloud security, incident response, and data privacy, plus the connective tissue between them.
+description: Public working notes by Paul Marinos, on cybersecurity and philosophy.
 contentType: landing
 template: splash
+# Kept out of the graph: the chooser links to every section home, so it would
+# appear as a node in each section's map and bridge sections that never link.
+sitemap:
+  include: false
 hero:
-  tagline: Ten pillars of security work, and the connective tissue between them.
-  actions:
-    - text: Start with the thesis
-      link: '#the-thesis'
-      icon: right-arrow
-      variant: primary
-    - text: Browse the pillars
-      link: '#the-pillars'
-      icon: document
-      variant: minimal
+  tagline: My public working notes, kept as separate collections.
 ---
 
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
-import { PageGraph } from 'starlight-site-graph/components';
-
-## The thesis
-
-Security is usually written about one discipline at a time. That's how it's staffed,
-how it's taught, and how it's sold. It's also why the same root cause gets rediscovered
-independently by five teams who never compare notes.
-
-The interesting material lives at the seams. An overpermissioned role is a *pentest
-finding*, an *IAM design failure*, a *control gap* an auditor will flag, a *detection
-opportunity* nobody built, and a *risk* somebody has to prioritize against forty others.
-
-This site covers ten security pillars in depth, but what it aims to emphasize the most is the space between them:
-how these disciplines interrelate, and how work in one can be meaningfully communicated to the next. These
-are my public working notes on both.
-
-## The pillars
 
 <CardGrid>
 	<LinkCard
-		title="Threat Intelligence"
-		href="/threat-intel/"
-		description="Turning raw signal into decisions people act on — report writing, statistics, visualization, risk prioritization, and communication."
+		title="Cybersecurity"
+		href="/cybersecurity/"
+		description="Ten pillars of security work, and the connective tissue between them."
 	/>
 	<LinkCard
-		title="Identity & Access Management"
-		href="/iam/"
-		description="Who and what gets access, proven and enforced — AWS and Azure identity, federation, Zero Trust, and identity for autonomous agents."
-	/>
-	<LinkCard
-		title="Application Security"
-		href="/appsec/"
-		description="Building it right before it ships — secure coding, recurring pitfalls, SDLC practice, CI/CD security, and scanning programs."
-	/>
-	<LinkCard
-		title="Governance, Risk & Compliance"
-		href="/grc/"
-		description="Obligations mapped to controls, controls mapped to evidence — frameworks, regulations, data handling, crosswalks, and GRC as code."
-	/>
-	<LinkCard
-		title="Penetration Testing & Red Teaming"
-		href="/pentest/"
-		description="Adversarial validation of everything above — web and cloud methodology, tooling, ATT&CK mapping, and reports people actually fix."
-	/>
-	<LinkCard
-		title="AI & Automation Engineering"
-		href="/ai-automation/"
-		description="The tooling layer that scales the rest — RAG, embeddings, evaluation, agent orchestration, and securing AI systems."
-	/>
-	<LinkCard
-		title="Detection Engineering & SecOps"
-		href="/detection-eng/"
-		description="Turning knowledge of attacks into durable, tested detections — detection as code, pipelines, quality testing, hunting, and IR."
-	/>
-	<LinkCard
-		title="Cloud & Infrastructure Security"
-		href="/cloud-infra/"
-		description="The substrate everything else runs on — landing zones and segmentation, workload hardening, key management, and posture that stays finite."
-	/>
-	<LinkCard
-		title="Incident Response & Digital Forensics"
-		href="/dfir/"
-		description="What happens once prevention has already failed — containment, disk and memory forensics, timeline reconstruction, and malware analysis."
-	/>
-	<LinkCard
-		title="Data Security & Privacy Engineering"
-		href="/data-privacy/"
-		description="Protecting the thing all of it exists to protect — classification, tokenization, retention and deletion that actually deletes."
+		title="Philosophy"
+		href="/philosophy/"
+		description="An ongoing inquiry into the nature of human understanding, the limits of its representation, and the place of technology in intellectual life."
 	/>
 </CardGrid>
-
-## The map
-
-Every article links to at least one article in a different pillar, and the map below is
-those connections made visible. It visualizes how the disciplines interrelate, and it's
-drawn from the articles themselves, highlighting the natural overlap that should lead to cross-team
-collaboration. Drag it around; click through to any node.
-
-<PageGraph class="slsg-landing-graph not-content" />
-
-## The common threads
-
-The pieces that only make sense because all ten pillars are here. Each is its own page, a
-walk through the same fact as it crosses discipline lines:
-
-- **[One finding, five lenses](/threads/one-finding-five-lenses/):** a single IAM misconfiguration traced through pentest, AppSec, GRC, detection, and intel, then reported five different ways.
-- **[The purple team loop](/threads/purple-team-loop/):** adversary emulation → detection validation → backlog → prioritization. The full circuit from technique to tested detection.
-- **[Agentic AI identity](/threads/agentic-ai-identity/):** zero Knowledge Trust, agent orchestration, and tool-use authorization are one problem: scoped, revocable, auditable authority for a non-human actor.
-- **[Risk prioritization as the universal problem](/threads/risk-prioritization-everywhere/):** the same methods applied to AppSec backlogs, GRC findings, and pentest reports.
-- **[The substrate trace](/threads/the-substrate-trace/):** one misconfigured network path as an architecture flaw, a pentest pivot, a detection blind spot, and a control gap.
-- **[Alert to answer](/threads/alert-to-answer/):** a detection fires, response contains it, forensics reconstructs it, malware analysis says what it could do, and the lesson returns as a tested rule.
-- **[Deletion nobody can prove](/threads/deletion-nobody-can-prove/):** defensible deletion against audit evidence and forensics, where the data an organization swore was gone is what the investigation recovers.
-- **[The telemetry gap](/threads/the-telemetry-gap/):** log coverage analysis as the shared prerequisite for detection, IR, hunting, and audit evidence.
-- **[Communication as a technical skill](/threads/communication-as-a-technical-skill/):** the same discipline behind a good intel product, a good pentest report, and a good audit narrative.
-- **[The contract is the control](/threads/the-contract-is-the-control/):** for everything you don't operate (SaaS, feeds, managed services), the security leverage lives at signature time, and five disciplines keep discovering it independently.
-- **[The namespace nobody shares](/threads/the-namespace-nobody-shares/):** threat-actor aliases, event schemas, control crosswalks, asset inventory, and the business ontology: five disciplines paying the same no-shared-vocabulary tax.
-- **[Every copy flattens permissions](/threads/every-copy-flattens-permissions/):** the RAG index, the SIEM, the data lake, and the backup all shed their sources' access control at copy time, unless someone re-derives it on purpose.
-
-## The essays
-
-[Pieces in my own voice](/essays/) that don't belong to any one pillar: arguments, ideas, and
-reflections. More contemplative and less technically focused compared to the above
-knowledge base of technical notes, these [essays](/essays/) should be higher level or more
-'zoomed out', and might offer some more creative and opinionated insight.
-
-## The about
-
-I keep [an about page](/about/) with who I am, the focus I'm building, and the method
-behind the site: identity as the terrain, techniques as the steps, the graph as the map.
-
-:::note[Early days]
-The site is being built out pillar by pillar. Structure and framing are in place; articles
-are landing. See [the content architecture](https://github.com/paulmarinos/paulmarinos.com/blob/main/site-structure.md)
-for what's planned.
-:::

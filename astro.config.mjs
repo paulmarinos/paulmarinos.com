@@ -5,24 +5,65 @@ import starlightThemeBlack from 'starlight-theme-black';
 import starlightSiteGraph from 'starlight-site-graph';
 import starlightLinksValidator from 'starlight-links-validator';
 
-// The ten pillars. Order here is the order in the sidebar; `color` is the graph
-// node colour, following the plugin's red -> purple ramp in sidebar order.
-// nodeColor1..9 are the only numbered slots, so the tenth pillar takes
-// `nodeColorExternal` — a slot nothing else can claim, because external nodes
-// only exist when `includeExternalLinks` is on, and it is off. Its value is
-// redefined in src/styles/custom.css to continue the ramp into magenta.
-const pillars = [
-	{ label: 'Threat Intelligence', dir: 'threat-intel', color: 'nodeColor1' },
-	{ label: 'Identity & Access Management', dir: 'iam', color: 'nodeColor2' },
-	{ label: 'Application Security', dir: 'appsec', color: 'nodeColor3' },
-	{ label: 'Governance, Risk & Compliance', dir: 'grc', color: 'nodeColor4' },
-	{ label: 'Penetration Testing & Red Teaming', dir: 'pentest', color: 'nodeColor5' },
-	{ label: 'AI & Automation Engineering', dir: 'ai-automation', color: 'nodeColor6' },
-	{ label: 'Detection Engineering & SecOps', dir: 'detection-eng', color: 'nodeColor7' },
-	{ label: 'Cloud & Infrastructure Security', dir: 'cloud-infra', color: 'nodeColor8' },
-	{ label: 'Incident Response & Digital Forensics', dir: 'dfir', color: 'nodeColor9' },
-	{ label: 'Data Security & Privacy Engineering', dir: 'data-privacy', color: 'nodeColorExternal' },
+// Sections are the site's separate "versions" (cybersecurity, philosophy, ...).
+// Each lives in its own directory under src/content/docs/, gets its own sidebar
+// (src/starlightRouteData.ts filters the sidebar down to the current section),
+// and has its own pillars. Order within a section is the order in its sidebar.
+//
+// `color` is the graph node colour. The plugin exposes only nodeColor1..9 plus
+// `nodeColorExternal`, which the tenth cybersecurity pillar takes (external
+// nodes only exist when `includeExternalLinks` is on, and it is off; its value
+// is redefined in src/styles/custom.css to continue the ramp into magenta).
+// Sections never link to each other, so they never share a graph
+// neighbourhood, and each section can reuse the same slots from nodeColor1.
+const sections = [
+	{
+		dir: 'cybersecurity',
+		label: 'Cybersecurity',
+		pillars: [
+			{ label: 'Threat Intelligence', dir: 'threat-intel', color: 'nodeColor1' },
+			{ label: 'Identity & Access Management', dir: 'iam', color: 'nodeColor2' },
+			{ label: 'Application Security', dir: 'appsec', color: 'nodeColor3' },
+			{ label: 'Governance, Risk & Compliance', dir: 'grc', color: 'nodeColor4' },
+			{ label: 'Penetration Testing & Red Teaming', dir: 'pentest', color: 'nodeColor5' },
+			{ label: 'AI & Automation Engineering', dir: 'ai-automation', color: 'nodeColor6' },
+			{ label: 'Detection Engineering & SecOps', dir: 'detection-eng', color: 'nodeColor7' },
+			{ label: 'Cloud & Infrastructure Security', dir: 'cloud-infra', color: 'nodeColor8' },
+			{ label: 'Incident Response & Digital Forensics', dir: 'dfir', color: 'nodeColor9' },
+			{ label: 'Data Security & Privacy Engineering', dir: 'data-privacy', color: 'nodeColorExternal' },
+		],
+		// Tagged in the graph but given no colour, so they read as outside the pillars.
+		extraTags: ['essays'],
+		extraSidebar: [],
+	},
+	{
+		dir: 'philosophy',
+		label: 'Philosophy',
+		// The ten inquiries. Also listed in PILLARS in src/content.config.ts.
+		pillars: [
+			{ label: 'Consciousness & Philosophy of Mind', dir: 'mind', color: 'nodeColor1' },
+			{ label: 'Understanding & Epistemology', dir: 'understanding', color: 'nodeColor2' },
+			{ label: 'Computation & Artificial Intelligence', dir: 'computation', color: 'nodeColor3' },
+			{ label: 'Representation & Language', dir: 'representation', color: 'nodeColor4' },
+			{ label: 'Phenomenology & Lived Experience', dir: 'phenomenology', color: 'nodeColor5' },
+			{ label: 'Intuition & Tacit Knowledge', dir: 'intuition', color: 'nodeColor6' },
+			{ label: 'Attention & Discernment', dir: 'attention', color: 'nodeColor7' },
+			{ label: 'Philosophy as a Way of Life', dir: 'way-of-life', color: 'nodeColor8' },
+			{ label: 'Philosophical Anthropology & Spiritual Traditions', dir: 'anthropology', color: 'nodeColor9' },
+			{ label: 'Technology & Intelligence Augmentation', dir: 'technology', color: 'nodeColorExternal' },
+		],
+		extraTags: ['library', 'threads'],
+		// Sidebar entries after the pillars.
+		extraSidebar: [
+			{ label: 'Library', collapsed: true, items: [{ autogenerate: { directory: 'philosophy/library' } }] },
+		],
+	},
 ];
+
+// Every pillar, carrying its full path (`cybersecurity/iam`) for globs and the sidebar.
+const pillars = sections.flatMap((section) =>
+	section.pillars.map((pillar) => ({ ...pillar, path: `${section.dir}/${pillar.dir}` })),
+);
 
 // Deploy target. Defaults to the custom domain, which serves at the root path.
 // While the custom domain is still being provisioned, the deploy workflow sets
@@ -39,7 +80,7 @@ export default defineConfig({
 		starlight({
 			title: 'Paul Marinos',
 			description:
-				'Threat intelligence, identity, application security, GRC, penetration testing, AI engineering, detection engineering, cloud security, incident response, and data privacy — and the connective tissue between them.',
+				'Public working notes by Paul Marinos, on cybersecurity and philosophy.',
 			social: [
 				{ icon: 'github', label: 'GitHub', href: 'https://github.com/paulmarinos' },
 			],
@@ -54,6 +95,8 @@ export default defineConfig({
 				Footer: './src/components/Footer.astro',
 				// Not a banner — a global hook for the mobile-nav enhancement.
 				Banner: './src/components/Banner.astro',
+				// Adds the writing-status label above the content of labelled pages.
+				MarkdownContent: './src/components/MarkdownContent.astro',
 			},
 			plugins: [
 				starlightThemeBlack({
@@ -119,13 +162,16 @@ export default defineConfig({
 							// theme-black's Pagination override renders prev/next outside
 							// <footer>, so "next page" was becoming a content edge too.
 							'.nav-buttons',
+							// The writing-status label links every labelled page to the
+							// library's explanation of the labels; chrome, not content.
+							'.writing-status',
 						],
 						// One colour per pillar, driven by the table above.
 						// Globs are written both bare and `**/`-prefixed so they match
 						// whether or not a base path is prepended to the node key.
 						styleRules: new Map(
-							pillars.map(({ dir, color }) => [
-								[`${dir}/**`, `**/${dir}/**`],
+							pillars.map(({ path, color }) => [
+								[`${path}/**`, `**/${path}/**`],
 								{ shapeColor: color },
 							]),
 						),
@@ -135,8 +181,13 @@ export default defineConfig({
 						// node colour marks them as deliberately outside the palette —
 						// same treatment as the threads.
 						tagRules: Object.fromEntries([
-							...pillars.map(({ dir }) => [dir, [`${dir}/**`, `**/${dir}/**`]]),
-							['essays', ['essays/**', '**/essays/**']],
+							...pillars.map(({ dir, path }) => [dir, [`${path}/**`, `**/${path}/**`]]),
+							...sections.flatMap((section) =>
+								section.extraTags.map((tag) => {
+									const path = `${section.dir}/${tag}`;
+									return [tag, [`${path}/**`, `**/${path}/**`]];
+								}),
+							),
 						]),
 					},
 				}),
@@ -165,14 +216,19 @@ export default defineConfig({
 			// "Edit page" button invites fork/PR edit proposals we don't want. Re-add
 			// an `editLink: { baseUrl: '.../edit/main/' }` block to bring it back.
 			lastUpdated: true,
-			// Only the pillar directories: `essays/` and `threads/` are deliberately
-			// absent, surfaced through the homepage, search, the graph and backlinks
-			// instead of the navigation.
-			sidebar: pillars.map(({ label, dir }) => ({
-				label,
-				collapsed: true,
-				items: [{ autogenerate: { directory: dir } }],
-			})),
+			// Every section's pillars, each section headed by a link to its own home.
+			// src/starlightRouteData.ts keeps only the current section's entries.
+			// `essays/` and `threads/` are deliberately absent, surfaced through the
+			// section homepage, search, the graph and backlinks instead.
+			sidebar: sections.flatMap((section) => [
+				{ label: `${section.label} home`, link: `/${section.dir}/` },
+				...section.pillars.map(({ label, dir }) => ({
+					label,
+					collapsed: true,
+					items: [{ autogenerate: { directory: `${section.dir}/${dir}` } }],
+				})),
+				...section.extraSidebar,
+			]),
 		}),
 	],
 });

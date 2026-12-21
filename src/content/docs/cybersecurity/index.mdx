@@ -1,0 +1,140 @@
+---
+title: Cybersecurity
+description: Threat intelligence, identity, application security, GRC, penetration testing, AI engineering, detection engineering, cloud security, incident response, and data privacy, plus the connective tissue between them.
+contentType: landing
+template: splash
+hero:
+  title: Paul Marinos / Cybersecurity
+  tagline: Ten pillars of security work, and the connective tissue between them.
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+import { PageGraph } from 'starlight-site-graph/components';
+
+## The thesis
+
+Security is usually written about one discipline at a time. That's how it's staffed,
+how it's taught, and how it's sold. It's also why the same root cause gets rediscovered
+independently by five teams who never compare notes.
+
+The interesting material lives at the seams. An overpermissioned role is a *pentest
+finding*, an *IAM design failure*, a *control gap* an auditor will flag, a *detection
+opportunity* nobody built, and a *risk* somebody has to prioritize against forty others.
+
+This site covers ten security pillars in depth, but what it aims to emphasize the most is the space between them:
+how these disciplines interrelate, and how work in one can be meaningfully communicated to the next. These
+are my public working notes on both.
+
+## The pillars
+
+<CardGrid>
+	<LinkCard
+		title="Threat Intelligence"
+		href="/cybersecurity/threat-intel/"
+		description="Turning raw signal into decisions people act on — report writing, statistics, visualization, risk prioritization, and communication."
+	/>
+	<LinkCard
+		title="Identity & Access Management"
+		href="/cybersecurity/iam/"
+		description="Who and what gets access, proven and enforced — AWS and Azure identity, federation, Zero Trust, and identity for autonomous agents."
+	/>
+	<LinkCard
+		title="Application Security"
+		href="/cybersecurity/appsec/"
+		description="Building it right before it ships — secure coding, recurring pitfalls, SDLC practice, CI/CD security, and scanning programs."
+	/>
+	<LinkCard
+		title="Governance, Risk & Compliance"
+		href="/cybersecurity/grc/"
+		description="Obligations mapped to controls, controls mapped to evidence — frameworks, regulations, data handling, crosswalks, and GRC as code."
+	/>
+	<LinkCard
+		title="Penetration Testing & Red Teaming"
+		href="/cybersecurity/pentest/"
+		description="Adversarial validation of everything above — web and cloud methodology, tooling, ATT&CK mapping, and reports people actually fix."
+	/>
+	<LinkCard
+		title="AI & Automation Engineering"
+		href="/cybersecurity/ai-automation/"
+		description="The tooling layer that scales the rest — RAG, embeddings, evaluation, agent orchestration, and securing AI systems."
+	/>
+	<LinkCard
+		title="Detection Engineering & SecOps"
+		href="/cybersecurity/detection-eng/"
+		description="Turning knowledge of attacks into durable, tested detections — detection as code, pipelines, quality testing, hunting, and IR."
+	/>
+	<LinkCard
+		title="Cloud & Infrastructure Security"
+		href="/cybersecurity/cloud-infra/"
+		description="The substrate everything else runs on — landing zones and segmentation, workload hardening, key management, and posture that stays finite."
+	/>
+	<LinkCard
+		title="Incident Response & Digital Forensics"
+		href="/cybersecurity/dfir/"
+		description="What happens once prevention has already failed — containment, disk and memory forensics, timeline reconstruction, and malware analysis."
+	/>
+	<LinkCard
+		title="Data Security & Privacy Engineering"
+		href="/cybersecurity/data-privacy/"
+		description="Protecting the thing all of it exists to protect — classification, tokenization, retention and deletion that actually deletes."
+	/>
+</CardGrid>
+
+## The map
+
+Every article links to at least one article in a different pillar, and the map below is
+those connections made visible. It visualizes how the disciplines interrelate, and it's
+drawn from the articles themselves, highlighting the natural overlap that should lead to cross-team
+collaboration. Drag it around; click through to any node.
+
+<PageGraph class="slsg-landing-graph not-content" />
+
+## The common threads
+
+The pieces that only make sense because all ten pillars are here. Each is its own page, a
+walk through the same fact as it crosses discipline lines:
+
+<dl class="threads-list">
+	<dt><a href="/cybersecurity/threads/one-finding-five-lenses/">One finding, five lenses</a></dt>
+	<dd>A single IAM misconfiguration traced through pentest, AppSec, GRC, detection, and intel, then reported five different ways.</dd>
+	<dt><a href="/cybersecurity/threads/purple-team-loop/">The purple team loop</a></dt>
+	<dd>Adversary emulation → detection validation → backlog → prioritization. The full circuit from technique to tested detection.</dd>
+	<dt><a href="/cybersecurity/threads/agentic-ai-identity/">Agentic AI identity</a></dt>
+	<dd>Zero Knowledge Trust, agent orchestration, and tool-use authorization are one problem: scoped, revocable, auditable authority for a non-human actor.</dd>
+	<dt><a href="/cybersecurity/threads/risk-prioritization-everywhere/">Risk prioritization as the universal problem</a></dt>
+	<dd>The same methods applied to AppSec backlogs, GRC findings, and pentest reports.</dd>
+	<dt><a href="/cybersecurity/threads/the-substrate-trace/">The substrate trace</a></dt>
+	<dd>One misconfigured network path as an architecture flaw, a pentest pivot, a detection blind spot, and a control gap.</dd>
+	<dt><a href="/cybersecurity/threads/alert-to-answer/">Alert to answer</a></dt>
+	<dd>A detection fires, response contains it, forensics reconstructs it, malware analysis says what it could do, and the lesson returns as a tested rule.</dd>
+	<dt><a href="/cybersecurity/threads/deletion-nobody-can-prove/">Deletion nobody can prove</a></dt>
+	<dd>Defensible deletion against audit evidence and forensics, where the data an organization swore was gone is what the investigation recovers.</dd>
+	<dt><a href="/cybersecurity/threads/the-telemetry-gap/">The telemetry gap</a></dt>
+	<dd>Log coverage analysis as the shared prerequisite for detection, IR, hunting, and audit evidence.</dd>
+	<dt><a href="/cybersecurity/threads/communication-as-a-technical-skill/">Communication as a technical skill</a></dt>
+	<dd>The same discipline behind a good intel product, a good pentest report, and a good audit narrative.</dd>
+	<dt><a href="/cybersecurity/threads/the-contract-is-the-control/">The contract is the control</a></dt>
+	<dd>For everything you don't operate (SaaS, feeds, managed services), the security leverage lives at signature time, and five disciplines keep discovering it independently.</dd>
+	<dt><a href="/cybersecurity/threads/the-namespace-nobody-shares/">The namespace nobody shares</a></dt>
+	<dd>Threat-actor aliases, event schemas, control crosswalks, asset inventory, and the business ontology: five disciplines paying the same no-shared-vocabulary tax.</dd>
+	<dt><a href="/cybersecurity/threads/every-copy-flattens-permissions/">Every copy flattens permissions</a></dt>
+	<dd>The RAG index, the SIEM, the data lake, and the backup all shed their sources' access control at copy time, unless someone re-derives it on purpose.</dd>
+</dl>
+
+## The essays
+
+[Pieces in my own voice](/cybersecurity/essays/) that don't belong to any one pillar: arguments, ideas, and
+reflections. More contemplative and less technically focused compared to the above
+knowledge base of technical notes, these [essays](/cybersecurity/essays/) should be higher level or more
+'zoomed out', and might offer some more creative and opinionated insight.
+
+## The about
+
+I keep [an about page](/cybersecurity/about/) with who I am, the focus I'm building, and the method
+behind the site: identity as the terrain, techniques as the steps, the graph as the map.
+
+:::note[Early days]
+The site is being built out pillar by pillar. Structure and framing are in place; articles
+are landing. See [the content architecture](https://github.com/paulmarinos/paulmarinos.com/blob/main/site-structure.md)
+for what's planned.
+:::

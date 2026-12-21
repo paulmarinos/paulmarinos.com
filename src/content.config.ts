@@ -14,6 +14,17 @@ export const PILLARS = [
 	'cloud-infra',
 	'dfir',
 	'data-privacy',
+	// Philosophy section (the "inquiries"); keep in step with PHILOSOPHY_PILLARS below.
+	'mind',
+	'understanding',
+	'computation',
+	'representation',
+	'phenomenology',
+	'intuition',
+	'attention',
+	'way-of-life',
+	'anthropology',
+	'technology',
 ] as const;
 
 // 'landing' is the pillar overview page; 'essay' is personal writing under
@@ -26,7 +37,55 @@ export const CONTENT_TYPES = [
 	'walkthrough',
 	'glossary',
 	'essay',
+	'library',
+	'thread',
 ] as const;
+
+// Philosophy library entries (contentType: library) declare one of these.
+// See src/content/docs/philosophy/library/index.mdx for what each one is for.
+export const ENTRY_TYPES = [
+	'thinker',
+	'text',
+	'concept',
+	'argument',
+	'position',
+	'objection',
+	'question',
+	'observation',
+	'essay',
+	'research-proposal',
+] as const;
+
+// Writing-status labels for philosophy pages: how settled the writing is, a
+// separate axis from entryType (what kind of entry it is). Shown under the page
+// title by src/components/MarkdownContent.astro and explained on the library page.
+export const WRITING_STATUS = {
+	reference: { label: 'Reference', meaning: 'Documentation of an existing concept or position' },
+	'reading-notes': { label: 'Reading notes', meaning: 'My interpretation of a particular text' },
+	argument: { label: 'Argument', meaning: 'A claim supported by explicit reasoning' },
+	objection: { label: 'Objection', meaning: 'A challenge to an existing argument' },
+	hypothesis: { label: 'Hypothesis', meaning: 'A proposed explanation or possibility' },
+	reflection: { label: 'Reflection', meaning: 'A personal philosophical observation' },
+	conviction: { label: 'Conviction', meaning: 'A position I currently hold' },
+	'open-question': { label: 'Open question', meaning: 'A matter I consider unresolved' },
+	'research-proposal': { label: 'Research proposal', meaning: 'A potential future investigation' },
+} as const;
+
+const STATUS_KEYS = Object.keys(WRITING_STATUS) as [keyof typeof WRITING_STATUS, ...(keyof typeof WRITING_STATUS)[]];
+
+// The philosophy section's pillars, which require a writing status on articles.
+const PHILOSOPHY_PILLARS: readonly string[] = [
+	'mind',
+	'understanding',
+	'computation',
+	'representation',
+	'phenomenology',
+	'intuition',
+	'attention',
+	'way-of-life',
+	'anthropology',
+	'technology',
+];
 
 export const MATURITY = ['foundational', 'practitioner', 'advanced'] as const;
 
@@ -47,6 +106,10 @@ const taxonomy = z.object({
 	 */
 	relatedTo: z.array(z.string()).default([]),
 	updated: z.coerce.date().optional(),
+	/** Required on philosophy library entries (contentType: library). */
+	entryType: z.enum(ENTRY_TYPES).optional(),
+	/** Writing status (see WRITING_STATUS). Required on philosophy articles and library entries. */
+	status: z.enum(STATUS_KEYS).optional(),
 });
 
 export const collections = {
@@ -75,6 +138,46 @@ export const collections = {
 						return;
 					}
 
+					// Philosophy threads cross several inquiries by definition, so they
+					// belong to no single pillar. They still date themselves.
+					if (value.contentType === 'thread') {
+						if (!value.updated) {
+							ctx.addIssue({
+								code: z.ZodIssueCode.custom,
+								path: ['updated'],
+								message: 'Threads must declare an `updated` date.',
+							});
+						}
+						return;
+					}
+
+					// Library entries live outside the inquiries and are linked as the
+					// connections actually arise, so the cross-link rule does not apply.
+					if (value.contentType === 'library') {
+						if (!value.entryType) {
+							ctx.addIssue({
+								code: z.ZodIssueCode.custom,
+								path: ['entryType'],
+								message: `Library entries must declare an \`entryType\` (${ENTRY_TYPES.join(', ')}).`,
+							});
+						}
+						if (!value.updated) {
+							ctx.addIssue({
+								code: z.ZodIssueCode.custom,
+								path: ['updated'],
+								message: 'Library entries must declare an `updated` date.',
+							});
+						}
+						if (!value.status) {
+							ctx.addIssue({
+								code: z.ZodIssueCode.custom,
+								path: ['status'],
+								message: `Library entries must declare a writing \`status\` (${STATUS_KEYS.join(', ')}).`,
+							});
+						}
+						return;
+					}
+
 					if (!value.pillar) {
 						ctx.addIssue({
 							code: z.ZodIssueCode.custom,
@@ -83,6 +186,13 @@ export const collections = {
 						});
 						// Without a pillar the cross-link check below is meaningless.
 						return;
+					}
+					if (PHILOSOPHY_PILLARS.includes(value.pillar) && !value.status) {
+						ctx.addIssue({
+							code: z.ZodIssueCode.custom,
+							path: ['status'],
+							message: `Philosophy articles must declare a writing \`status\` (${STATUS_KEYS.join(', ')}).`,
+						});
 					}
 					if (!value.maturity) {
 						ctx.addIssue({
@@ -99,6 +209,11 @@ export const collections = {
 						});
 					}
 					// Cross-link discipline: at least one link outside this article's pillar.
+					// Cybersecurity only. Philosophy articles link as connections actually
+					// arise (see "The map" in private/research/site_plan.md), so `relatedTo`
+					// is optional there; RelatedArticles.astro still checks that any
+					// entry they do declare exists.
+					if (PHILOSOPHY_PILLARS.includes(value.pillar)) return;
 					const outside = value.relatedTo.filter(
 						(slug) => !slug.startsWith(`${value.pillar}/`),
 					);

@@ -4,11 +4,52 @@ Personal site for paulmarinos.com — Astro + Starlight, deployed to GitHub Page
 `.github/workflows/deploy.yml` on every push to `main`. Custom domain: `www.paulmarinos.com`
 (`public/CNAME`).
 
-- **`site-structure.md`** is the content architecture and the source of truth for what gets
-  written. Read it before adding content.
-- **Ten pillars**, each a directory under `src/content/docs/`: `threat-intel`, `iam`,
-  `appsec`, `grc`, `pentest`, `ai-automation`, `detection-eng`, `cloud-infra`, `dfir`, `data-privacy`. The sidebar in
-  `astro.config.mjs` autogenerates from these directories.
+- **The site is split into sections**, independent "versions" of it that share one theme,
+  domain and build: `src/content/docs/cybersecurity/` and `src/content/docs/philosophy/`,
+  with a chooser at the site root (`src/content/docs/index.mdx`). The `sections` table in
+  `astro.config.mjs` lists each section's pillars; `src/starlightRouteData.ts` filters the
+  sidebar to the current section and drops prev/next links that would cross into another.
+  Sections do not link to each other, so each one's graph is its own. Adding a third
+  section means a new directory and a new entry in that table (and in `SECTION_TITLES` in
+  `src/starlightRouteData.ts`). The header reads "Paul Marinos / <Section>", set through
+  route data (`siteTitle`, `siteTitleHref`) rather than a component override; Starlight
+  renders that as one link to the section's home, and an inline script in `Banner.astro`
+  splits it before first paint into "Paul Marinos" -> site root and "<Section>" -> section home. The theme's mobile menu renders only groups, so the "<Section> home"
+  sidebar link shows on desktop only; the header title covers mobile.
+- **`site-structure.md`** is the content architecture of the cybersecurity section and the
+  source of truth for what gets written there. Read it before adding content.
+- **Cybersecurity has ten pillars**, each a directory under `src/content/docs/cybersecurity/`:
+  `threat-intel`, `iam`, `appsec`, `grc`, `pentest`, `ai-automation`, `detection-eng`,
+  `cloud-infra`, `dfir`, `data-privacy`. Philosophy has ten pillars ("inquiries") under
+  `src/content/docs/philosophy/`: `mind`, `understanding`, `computation`, `representation`,
+  `phenomenology`, `intuition`, `attention`, `way-of-life`, `anthropology`, `technology`.
+  Its plan lives in `private/research/site_plan.md` (gitignored). The sidebar autogenerates
+  from these directories.
+- **The philosophy library** (`philosophy/library/`) holds entries with `contentType: library`
+  and an `entryType` (thinker, text, concept, argument, position, objection, question,
+  observation, essay, research-proposal). They need `updated` but are exempt from the
+  pillar and cross-link rules. `LibraryCatalog.astro` lists them on the library page by type;
+  `LibraryTable.astro` renders the arguments index and links a row once an entry of that
+  type with the *same title* exists. `templates/philosophy-argument.mdx` is the starting
+  point for an argument entry; give it `sidebar: { hidden: true }`.
+  `library/texts.mdx` uses `LibraryTable` twice (entryType `text`, matched by title):
+  "Referenced" is a hand-kept list of works cited on the site and also picks up any text with
+  notes; "Reading list" uses `omitWritten` and `appendUnlisted={false}`, so a text moves to
+  Referenced by itself once its notes exist.
+  `ThinkersIndex.astro` does the same for `library/thinkers.mdx` (entryType `thinker`, matched
+  by name).
+- **Philosophy threads** live in `philosophy/threads/` with `contentType: thread`: they cross
+  inquiries by definition, so they need `updated` but no pillar. All twelve started as stubs
+  (description plus a "Still to be written" note) linked from "The common threads" on the
+  philosophy home; replace a stub's body when the thread is written.
+- **Writing-status labels.** `status` in frontmatter (keys of `WRITING_STATUS` in
+  `src/content.config.ts`) is required on philosophy library entries and on articles in a
+  philosophy pillar. `src/components/MarkdownContent.astro` shows it as a pill under the
+  page title, linking to the explanation table on the library page; `.writing-status` is in
+  `ignoreLinksInSelectors` so that link does not become a graph edge.
+- **`relatedTo` slugs are relative to the article's section** (`iam/aws-identity` inside
+  `cybersecurity/`); `RelatedArticles.astro` prefixes the section from the entry id, so a
+  section can be moved without touching its frontmatter.
 - **`relatedTo` is enforced in two places, for two different reasons.**
   `src/content.config.ts` checks the *shape* — at least one entry outside the article's own
   pillar. `src/components/RelatedArticles.astro` checks that each target *exists* and throws
@@ -21,7 +62,7 @@ Personal site for paulmarinos.com — Astro + Starlight, deployed to GitHub Page
   pages — so this reads that back rather than re-implementing a link checker. No longer the
   primary net now that prose links are absolute and the validator covers them, but kept
   because it sees component-emitted links, which the validator structurally cannot.
-- **Internal links are absolute** (`/appsec/cicd-security/`) and therefore depth-independent —
+- **Internal links are absolute** (`/cybersecurity/appsec/cicd-security/`) and therefore depth-independent —
   write the same path from a pillar page, an article, or a sub-article. This is only safe
   because the custom domain serves at base `/`; markdown links are not base-prefixed by Astro,
   so reintroducing a path base would 404 every prose link on the site. `errorOnRelativeLinks`
@@ -37,7 +78,7 @@ Personal site for paulmarinos.com — Astro + Starlight, deployed to GitHub Page
   pages existed, because those already link to each other. Re-check this list when adding
   any component that renders links.
 - **Subsections nest one directory deep; the sidebar does not.** A subsection stays a single
-  file (`appsec/sdlc.mdx`) until it earns children, then becomes a directory with the old page
+  file (`cybersecurity/appsec/sdlc.mdx`) until it earns children, then becomes a directory with the old page
   as `index.mdx` and children beside it carrying `sidebar: { hidden: true }`. Starlight filters
   hidden entries in `treeify()` *before* building the tree, so their directory never becomes a
   group — but `dirToItem()` still wraps the surviving index in a group of one, which
@@ -53,7 +94,7 @@ Personal site for paulmarinos.com — Astro + Starlight, deployed to GitHub Page
   lower order would move the whole subsection.
   Known cost, accepted deliberately: Starlight derives prev/next pagination from the sidebar,
   so a hidden page renders no `.nav-buttons` at all — verified on
-  `appsec/api-cloud-native/kubernetes-workload-security`. The hub's own pagination is
+  `cybersecurity/appsec/api-cloud-native/kubernetes-workload-security`. The hub's own pagination is
   unaffected and steps over its children to the next subsection. If sibling pagination is
   wanted later, synthesize it in `src/starlightRouteData.ts` from the hidden siblings rather
   than hand-writing `prev`/`next` frontmatter, which rots on every insertion.
@@ -61,6 +102,9 @@ Personal site for paulmarinos.com — Astro + Starlight, deployed to GitHub Page
   `contentType`, `maturity`, `updated`, and at least one `relatedTo` slug pointing *outside*
   their own pillar — the build fails otherwise. This is deliberate: it enforces the
   cross-link discipline. Pillar overview pages use `contentType: landing` and are exempt.
+  The cross-link rule is cybersecurity-only: articles in a philosophy pillar may omit
+  `relatedTo` (connections there are meant to arise as they do, per the site plan), but any
+  entry they declare must still exist. Decided deliberately, with no build warning either.
 - **Node 22** (see `.nvmrc`). Astro 7 will not run on the system Node 18.
 
 ### Theme and graph plugins
@@ -107,6 +151,16 @@ Personal site for paulmarinos.com — Astro + Starlight, deployed to GitHub Page
   current node to the middle, which leaves the cluster leaning whenever that node is not
   itself central — 48px of lean on a 608px box, with lopsided margins. Margins are now
   symmetric to the pixel on every page, and the current node keeps its own highlight.
+  The same function also fits to bounds: it zooms out just far enough for the whole
+  neighbourhood to fit, with margins for labels (up to 160px either side, 48px top and
+  bottom), never zooms in past `scale`, never below half of it, and ignores changes under 2%
+  so the view does not breathe while the layout settles. `getCurrentLabelOpacity` measures
+  zoom relative to that fitted zoom, because labels otherwise fade below an effective zoom of
+  ~1.47 and the fit would have dimmed them. Remember the effective zoom is `scale` squared
+  (the transform is `zoomIdentity.scale(s).translate(x, y).scale(k / s)`).
+  A sixth hunk wraps `getVisitedEndpoints` in `components/util.ts` in try/catch: touching
+  localStorage throws a SecurityError when the browser blocks site data, which blanked the
+  graph.
   A fourth hunk lowers the Pixi `resolution` in `components/graph/renderer.ts` from 4 to 2.
   At 4 the backing store is 16x the CSS area, so a content-width graph runs to several
   megapixels and silently fails to draw on software renderers and low-end GPUs — which is
@@ -122,17 +176,18 @@ Personal site for paulmarinos.com — Astro + Starlight, deployed to GitHub Page
   treatment. Enabling external links would take this slot back.
 - **Graph layout knobs.** `linkDistance` is set to 150 in `astro.config.mjs`; the plugin
   defaults it to 0, which leaves layout to repulsion alone and clumps nodes with
-  overlapping labels. There is no fit-to-bounds — zoom is pinned at `scale` and centred on
-  the current node — so nodes can fall outside the box as content grows. Measured with
-  synthetic sitemaps: at 40 nodes, `linkDistance` 0 vs 150 keeps 75% vs 73% of nodes in
-  view, and at 88 nodes 68% vs 59%. `depth` dominates, so that is the lever as content grows,
-  not `linkDistance`.
+  overlapping labels. Nodes stay in the box through the patched fit-to-bounds (see the patch
+  notes above) down to half the configured zoom; past that, `depth` is the lever as content
+  grows, not `linkDistance`. The section home maps are 32rem tall (`.slsg-landing-graph`)
+  because they link to every pillar. The root chooser carries `sitemap: { include: false }`
+  so it never appears as a node: it links to every section home and would otherwise bridge
+  sections that never link to each other.
 - **`depth` is 1.** Set while the pillars still form a complete mesh, where depth 1 and 2 are
   measurably identical (11 of 11 nodes either way) — so it was a no-op at the time and cannot
   have regressed anything. It starts mattering the moment articles land: at 4 articles per
   pillar, depth 1 shows 18 nodes with 94% on screen against depth 2's 50 with 74%. Readers can
   still raise it with the graph's depth control.
-  Measured from an article since: depth 1 at `appsec/api-cloud-native/kubernetes-workload-security`
+  Measured from an article since: depth 1 at `cybersecurity/appsec/api-cloud-native/kubernetes-workload-security`
   gives a 12-node neighbourhood spanning four pillars — the same size as its parent hub, not the
   sparse view that was feared. An article's prose links carry it, so the "Where this connects"
   section is what keeps depth 1 useful; a thinly linked article would still be sparse.
@@ -141,7 +196,7 @@ Personal site for paulmarinos.com — Astro + Starlight, deployed to GitHub Page
   `--slsg-graph-width: 100%`. It is deliberately not in the right sidebar — at ~250px the
   node labels overlap and clip. Backlinks are the mirror image: right sidebar on wide
   screens (`PageSidebar.astro`), footer below 72rem. The splash landing page renders its own
-  graph inline as "The map" in `index.mdx`, and `Footer.astro` skips both blocks there via
+  graph inline as "The map" in `cybersecurity/index.mdx`, and `Footer.astro` skips both blocks there via
   `template === 'splash'` — at render time rather than in CSS, so that page does not boot a
   second WebGL context only to hide it.
   Invariant: exactly one graph and one backlinks panel visible at any width. Verify in a
@@ -151,7 +206,7 @@ Personal site for paulmarinos.com — Astro + Starlight, deployed to GitHub Page
   of contents first, then graph, then backlinks. `src/components/Footer.astro` renders a
   second copy that CSS shows only below 72rem (Starlight's right-sidebar breakpoint), since
   the sidebar is hidden on mobile. The splash landing page has no sidebar at any width, so it
-  renders its own `<PageGraph>` inline in `index.mdx` and suppresses the footer copy via
+  renders its own `<PageGraph>` inline in `cybersecurity/index.mdx` and suppresses the footer copy via
   `:root[data-has-hero]`. Exactly one copy is visible at any width — check that invariant if
   you touch any of the three.
 

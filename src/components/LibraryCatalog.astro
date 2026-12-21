@@ -1,0 +1,55 @@
+---
+/**
+ * Lists every philosophy library entry (contentType: library), grouped by
+ * entryType in the order of ENTRY_TYPES. Renders nothing until the first entry
+ * exists, so the library page reads correctly while it is still empty.
+ *
+ * The wrapper is a <section>, not a <nav>: these links are meant to become
+ * graph edges (see ignoreLinksInSelectors in astro.config.mjs).
+ */
+import { getCollection } from 'astro:content';
+import { ENTRY_TYPES } from '../content.config';
+
+const LABELS: Record<(typeof ENTRY_TYPES)[number], string> = {
+	thinker: 'Thinkers',
+	text: 'Texts',
+	concept: 'Concepts',
+	argument: 'Arguments',
+	position: 'Positions',
+	objection: 'Objections',
+	question: 'Questions',
+	observation: 'Observations',
+	essay: 'Essays',
+	'research-proposal': 'Research proposals',
+};
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const entries = (await getCollection('docs')).filter((doc) => doc.data.contentType === 'library');
+
+const groups = ENTRY_TYPES.map((type) => ({
+	label: LABELS[type],
+	items: entries
+		.filter((doc) => doc.data.entryType === type)
+		.sort((a, b) => a.data.title.localeCompare(b.data.title))
+		.map((doc) => ({ title: doc.data.title, href: `${base}${doc.id.replace(/\/index$/, '')}/` })),
+})).filter((group) => group.items.length > 0);
+---
+
+{
+	groups.length > 0 && (
+		<section class="library-catalog">
+			{groups.map((group) => (
+				<>
+					<h3>{group.label}</h3>
+					<ul>
+						{group.items.map((item) => (
+							<li>
+								<a href={item.href}>{item.title}</a>
+							</li>
+						))}
+					</ul>
+				</>
+			))}
+		</section>
+	)
+}

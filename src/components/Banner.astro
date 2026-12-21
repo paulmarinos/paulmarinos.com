@@ -19,6 +19,46 @@ import Default from '@astrojs/starlight/components/Banner.astro';
 
 <Default />
 
+<!--
+	Splits the header title "Paul Marinos / Philosophy" into two links: the name
+	to the site root, the section to its own home. Starlight renders the title as
+	a single <a> (text and href set per section in src/starlightRouteData.ts), and
+	the theme owns SiteTitle, so it is split here. Without JS it stays one link to
+	the section's home.
+
+	Inline and synchronous on purpose: Banner renders after the header, so this
+	runs while the page is still parsing and before first paint. As a deferred
+	module script it ran after paint and the title visibly jumped on every load.
+-->
+<script is:inline define:vars={{ base: import.meta.env.BASE_URL }}>
+	(() => {
+		const title = document.querySelector('a.site-title');
+		if (!title) return;
+		const parts = (title.textContent || '').split(' / ');
+		if (parts.length !== 2) return;
+
+		const home = document.createElement('a');
+		home.href = base;
+		home.textContent = parts[0].trim();
+
+		const separator = document.createElement('span');
+		separator.className = 'site-title-separator';
+		separator.setAttribute('aria-hidden', 'true');
+		separator.textContent = '/';
+
+		const section = document.createElement('a');
+		section.href = title.getAttribute('href') || title.href;
+		section.textContent = parts[1].trim();
+
+		// Same classes, so Starlight's .site-title styling still applies.
+		const wrapper = document.createElement('span');
+		wrapper.className = title.className + ' site-title-split';
+		wrapper.setAttribute('translate', 'no');
+		wrapper.append(home, separator, section);
+		title.replaceWith(wrapper);
+	})();
+</script>
+
 <script>
 	function enhanceMobileNav() {
 		const nav = document.querySelector('.mobile-nav');

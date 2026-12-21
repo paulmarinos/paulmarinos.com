@@ -1,0 +1,58 @@
+---
+title: AI & Automation Engineering
+description: The tooling layer that scales the rest.
+pillar: ai-automation
+contentType: landing
+sidebar:
+  label: Overview
+  order: 0
+---
+
+Security work is dominated by tasks that are high-volume, judgment-heavy, and poorly
+served by deterministic automation: triage, enrichment, summarization, evidence
+collection, first-pass code review. That's a good fit for language models, and a
+catastrophic fit for language models used carelessly — because in security, a confident
+wrong answer is worse than no answer.
+
+So this pillar has two halves that have to be read together: **building AI systems that
+work**, and **building them so their failures are survivable**.
+
+## Why it matters
+
+The constraint on most security programs is analyst hours, not knowledge. Automation is
+the only lever that changes that ratio. But it changes it *only* if the output is
+verifiable — which is why evaluation and grounding get as much space here as retrieval and
+orchestration.
+
+## How this connects
+
+- **→ [IAM](/cybersecurity/iam/):** agent identity is the same problem as [Zero Knowledge Trust](/cybersecurity/iam/frameworks/). An agent with tools is a principal with permissions, and it needs a credential lifecycle, scoping, and revocation.
+- **→ [Detection Engineering](/cybersecurity/detection-eng/):** agent-assisted triage and SOAR enrichment are the production use case — with human approval gates on anything destructive.
+- **→ [GRC](/cybersecurity/grc/):** automated evidence pipelines are the highest-ROI application in security, and the EU AI Act makes the models themselves a compliance surface.
+- **→ [Threat Intel](/cybersecurity/threat-intel/):** summarization pipelines scale collection, and hallucinated intel is the failure mode that discredits the whole program.
+- **→ [AppSec](/cybersecurity/appsec/):** scanning augmentation and code review assistance, plus prompt injection as a new vulnerability class.
+- **→ [Penetration Testing & Red Teaming](/cybersecurity/pentest/):** LLM applications are a target class with their own methodology.
+- **→ [Cloud & Infrastructure Security](/cybersecurity/cloud-infra/):** drift detection and closed-loop remediation are a natural automation target, and model-serving infrastructure is a workload with an unusual blast radius.
+- **→ [Incident Response & Digital Forensics](/cybersecurity/dfir/):** triage and enrichment are the obvious automation targets, with human approval gates on anything destructive.
+- **→ [Data Security & Privacy Engineering](/cybersecurity/data-privacy/):** training-data provenance, PII in prompts and embeddings, and deletion once data is baked into weights. A vector store is a data store nobody classified.
+
+## What's here
+
+| Subsection | Focus |
+|---|---|
+| [Retrieval-Augmented Generation](/cybersecurity/ai-automation/rag/) | Naive RAG failure modes, query rewriting/HyDE/hybrid/reranking, agentic and GraphRAG, contextual retrieval, long-context vs. retrieval, chunking and evaluation |
+| [Vector Databases & Embeddings](/cybersecurity/ai-automation/vector-databases/) | What embeddings encode, similarity metrics and index types (HNSW, IVF, PQ), the DB landscape, hybrid search and fusion, metadata filtering, cost/latency/recall |
+| [Verification & Evaluation](/cybersecurity/ai-automation/verification/) | Grounding and citation enforcement, hallucination detection, LLM-as-judge pitfalls, golden datasets, guardrails and schema validation, human-in-the-loop |
+| [Agent Orchestration](/cybersecurity/ai-automation/agent-orchestration/) | Single vs. multi-agent, planner/executor and supervisor and reflection patterns, LangGraph/CrewAI/AutoGen/MCP, memory, loop termination, cost control |
+| [Security Applications](/cybersecurity/ai-automation/security-applications/) | Triage and alert enrichment, report drafting, code review augmentation, compliance evidence, intel summarization |
+| [Securing AI Systems](/cybersecurity/ai-automation/securing-ai/) | Direct and indirect prompt injection, OWASP Top 10 for LLM Applications, tool-use authorization and blast radius, model supply chain |
+| [Data Engineering for AI](/cybersecurity/ai-automation/data-engineering/) | The upstream layer everything above assumes — ingestion and parsing, freshness and sync, metadata as the retrieval contract, corpus quality, access-control inheritance |
+| [Ontologies & Knowledge Graphs](/cybersecurity/ai-automation/ontologies/) | Mapping the business's entities, vocabulary and processes — the semantic layer for agents and GraphRAG, and security's own ontologies from ATT&CK to OCSF |
+| [MCP & the Tool Layer](/cybersecurity/ai-automation/mcp/) | What the protocol standardizes, building servers with scoped authorization, tool poisoning and the confused deputy, servers as a supply chain |
+
+:::tip[The thread worth following]
+**Agentic identity.** Take [Zero Knowledge Trust](/cybersecurity/iam/frameworks/), agent orchestration
+from here, and tool-use authorization from Securing AI Systems, and you get one coherent
+problem: what does it mean to grant an autonomous actor scoped, revocable, auditable
+authority? That's the newest material on this site.
+:::

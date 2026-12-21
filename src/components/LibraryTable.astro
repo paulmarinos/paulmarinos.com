@@ -1,0 +1,73 @@
+---
+/**
+ * A table of planned library entries of one entryType (e.g. the arguments
+ * index). Each row links to its page once a library entry of that type with
+ * the same title exists. Entries written but not in the planned list are
+ * appended, so the table never falls behind the library (see `appendUnlisted`).
+ */
+import { getCollection } from 'astro:content';
+
+interface Props {
+	type: string;
+	/** Header of the first and second columns. */
+	columns: [string, string];
+	/** Planned rows: entry title and the second column's text. */
+	rows: [string, string][];
+	/**
+	 * Append written entries of this type that no row lists (default true). Turn
+	 * off where a page has several tables, so each entry lands in exactly one.
+	 */
+	appendUnlisted?: boolean;
+	/**
+	 * Drop rows whose entry has been written (default false). The texts page's
+	 * reading list uses this: a text with notes moves to "Referenced" by itself.
+	 */
+	omitWritten?: boolean;
+	/** Shown in place of the table when it has no rows at all. */
+	empty?: string;
+}
+
+const {
+	type,
+	columns,
+	rows,
+	appendUnlisted = true,
+	omitWritten = false,
+	empty = 'None yet.',
+} = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+
+const written = new Map(
+	(await getCollection('docs'))
+		.filter((doc) => doc.data.contentType === 'library' && doc.data.entryType === type)
+		.map((doc) => [doc.data.title, `${base}${doc.id.replace(/\/index$/, '')}/`]),
+);
+
+const planned = new Set(rows.map(([title]) => title));
+const all = [
+	...(omitWritten ? rows.filter(([title]) => !written.has(title)) : rows),
+	...(appendUnlisted
+		? [...written.keys()].filter((title) => !planned.has(title)).map((title) => [title, ''] as [string, string])
+		: []),
+];
+---
+
+{all.length === 0 ? <p>{empty}</p> : (
+
+<table>
+	<thead>
+		<tr>
+			<th>{columns[0]}</th>
+			<th>{columns[1]}</th>
+		</tr>
+	</thead>
+	<tbody>
+		{all.map(([title, second]) => (
+			<tr>
+				<td>{written.has(title) ? <a href={written.get(title)}>{title}</a> : title}</td>
+				<td>{second}</td>
+			</tr>
+		))}
+	</tbody>
+</table>
+)}

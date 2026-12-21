@@ -42,7 +42,7 @@ for (const [target, node] of broken) {
 	for (const source of sources) console.error(`      linked from  ${source}`);
 }
 console.error(
-	`\n  Internal links are absolute and depth-independent: write "/iam/appsec/" style paths\n` +
+	`\n  Internal links are absolute and depth-independent: write "/cybersecurity/iam/" style paths\n` +
 		`  with a leading slash from anywhere. A target listed above is one no page matched,\n` +
 		`  so check the slug rather than the link's depth.\n`,
 );

@@ -1,0 +1,51 @@
+---
+title: Texts
+description: Primary texts, papers and other works, each with its author.
+contentType: landing
+sidebar:
+  label: Texts
+  order: 3
+---
+
+import LibraryTable from '../../../../components/LibraryTable.astro';
+
+Primary texts, papers and other works, each with its author.
+
+:::note[Still being built]
+Entries are still being written. Each text links to its reading notes once they exist.
+:::
+
+## Referenced
+
+Works cited elsewhere on this site. A text with reading notes is cited by those notes, so it appears here automatically.
+
+<LibraryTable
+	type="text"
+	columns={['Text', 'Author']}
+	rows={[]}
+/>
+
+## Reading list
+
+Works I plan to read or return to.
+
+<LibraryTable
+	type="text"
+	columns={['Text', 'Author']}
+	appendUnlisted={false}
+	omitWritten
+	rows={[
+		['The Tacit Dimension', 'Michael Polanyi'],
+		['Personal Knowledge', 'Michael Polanyi'],
+		['The Conscious Mind', 'David Chalmers'],
+		['Minds, Brains, and Programs', 'John Searle'],
+		['Orality and Literacy', 'Walter J. Ong'],
+		['A Cognitive Process Theory of Writing', 'Linda Flower and John R. Hayes'],
+		['The Psychology of Writing', 'Ronald T. Kellogg'],
+		['Knowledge, Processing, and Working Memory: Implications for a Theory of Writing', 'Deborah McCutchen'],
+		['Revision Strategies of Student Writers and Experienced Adult Writers', 'Nancy Sommers'],
+		['Writing as Discovery', 'David Galbraith'],
+		['Cognitive Load During Problem Solving: Effects on Learning', 'John Sweller'],
+		['Gödel, Escher, Bach: An Eternal Golden Braid', 'Douglas Hofstadter'],
+	]}
+/>

@@ -85,10 +85,41 @@ index 2a7c42d..bda4730 100644
  		} as PIXI.ApplicationOptions);
  		this.container.appendChild(this.app.canvas);
 diff --git a/node_modules/starlight-site-graph/components/graph/simulator.ts b/node_modules/starlight-site-graph/components/graph/simulator.ts
-index 79cdefa..a0b9944 100644
+index 79cdefa..77ba01a 100644
 --- a/node_modules/starlight-site-graph/components/graph/simulator.ts
 +++ b/node_modules/starlight-site-graph/components/graph/simulator.ts
-@@ -311,7 +311,30 @@ export class GraphSimulator {
+@@ -26,6 +26,10 @@ export class GraphSimulator {
+ 	scale: number = 1;
+ 	transform: d3.ZoomTransform = d3.zoomIdentity;
+ 	zoomTransform: d3.ZoomTransform = d3.zoomIdentity;
++	// Effective zoom chosen by fit-to-bounds (see updateCenterTransform), and how far
++	// below the configured zoom it is. Labels are faded relative to the latter.
++	fitK: number = 0;
++	fitRatio: number = 1;
+ 	centerTransform: d3.ZoomTransform = d3.zoomIdentity;
+ 
+ 	animateZoomOverride: boolean = false;
+@@ -66,6 +70,8 @@ export class GraphSimulator {
+ 		this.zoomTransform = d3.zoomIdentity;
+ 		this.centerTransform = d3.zoomIdentity;
+ 		this.transform = d3.zoomIdentity;
++		this.fitK = 0;
++		this.fitRatio = 1;
+ 
+ 		this.simulation.stop();
+ 		this.simulation.nodes([]);
+@@ -275,7 +281,9 @@ export class GraphSimulator {
+ 	}
+ 
+ 	getCurrentLabelOpacity(k: number = this.transform.k): number {
+-		return Math.max((k * this.context.config.labelOpacityScale - 1) / 0.9, 0);
++		// Measured against the fitted zoom, so zooming out to fit the graph in its
++		// box does not fade the labels; zooming out by hand still does.
++		return Math.max(((k / this.fitRatio) * this.context.config.labelOpacityScale - 1) / 0.9, 0);
+ 	}
+ 
+ 	updateZoom(scale?: number, x?: number, y?: number, immediate: boolean = false) {
+@@ -311,7 +319,57 @@ export class GraphSimulator {
  		let x;
  		let y;
  
@@ -111,15 +142,86 @@ index 79cdefa..a0b9944 100644
 +			{ minX: Infinity, maxX: -Infinity, minY: Infinity, maxY: -Infinity, ok: false },
 +		) : { ok: false } as { minX: number; maxX: number; minY: number; maxY: number; ok: boolean };
 +
++		// The rendered transform is zoomIdentity.scale(s).translate(x, y).scale(k / s),
++		// so a node at p lands on screen at k * p + s * (x, y), with k = s * s at the
++		// configured zoom.
++		let k = this.scale * this.scale;
++
 +		if (bounds.ok) {
 +			const centreX = (bounds.minX + bounds.maxX) / 2;
 +			const centreY = (bounds.minY + bounds.maxY) / 2;
-+			x = this.container.clientWidth / (2 * this.scale) - this.scale * centreX;
-+			y = this.container.clientHeight / (2 * this.scale) - this.scale * centreY;
++			const width = this.container.clientWidth;
++			const height = this.container.clientHeight;
++
++			// Fit-to-bounds: zoom out just far enough for every node to stay in the
++			// box. Stock behaviour pinned the zoom, so a large neighbourhood (a section
++			// home page links to every pillar) spilled past the edges. The horizontal
++			// margin leaves room for labels, which are centred on their node and can run
++			// to ~300px; the vertical one for the label under the lowest node. Never
++			// zooms in past the configured zoom, never below half of it, and ignores
++			// changes under 2% so the view does not breathe while the layout settles.
++			const base = k;
++			const padX = Math.min(160, width * 0.2);
++			const padY = 48;
++			const spanX = bounds.maxX - bounds.minX;
++			const spanY = bounds.maxY - bounds.minY;
++			if (spanX > 0) k = Math.min(k, (width - 2 * padX) / spanX);
++			if (spanY > 0) k = Math.min(k, (height - 2 * padY) / spanY);
++			k = Math.max(k, base * 0.5);
++			if (this.fitK > 0 && Math.abs(k - this.fitK) / this.fitK < 0.02) k = this.fitK;
++			this.fitK = k;
++			this.fitRatio = k / base;
++
++			x = (width / 2 - k * centreX) / this.scale;
++			y = (height / 2 - k * centreY) / this.scale;
 +		} else if (this.currentNode) {
  			x = this.container.clientWidth / (2 * this.scale) - this.scale * this.currentNode.x!;
  			y = this.container.clientHeight / (2 * this.scale) - this.scale * this.currentNode.y!;
  		} else {
+@@ -319,8 +377,9 @@ export class GraphSimulator {
+ 			y = this.container.clientHeight / (2 * this.scale);
+ 		}
+ 
+-		if (this.centerTransform.x !== x || this.centerTransform.y !== y) {
+-			this.centerTransform = new d3.ZoomTransform(this.scale, x, y);
++		const centerK = k / this.scale;
++		if (this.centerTransform.x !== x || this.centerTransform.y !== y || this.centerTransform.k !== centerK) {
++			this.centerTransform = new d3.ZoomTransform(centerK, x, y);
+ 			return true;
+ 		}
+ 
+diff --git a/node_modules/starlight-site-graph/components/util.ts b/node_modules/starlight-site-graph/components/util.ts
+index 4a903a7..593253b 100644
+--- a/node_modules/starlight-site-graph/components/util.ts
++++ b/node_modules/starlight-site-graph/components/util.ts
+@@ -3,13 +3,20 @@ import config from 'virtual:starlight-site-graph/config';
+ export function getVisitedEndpoints(): Set<string> {
+ 	if (config.trackVisitedPages === 'disable') return new Set();
+ 
+-	return new Set(
+-		JSON.parse(
+-			(config.trackVisitedPages === 'session' ? sessionStorage : localStorage).getItem(
+-				'starlight-site-graph--visited-pages',
+-			) ?? '[]',
+-		),
+-	);
++	// Merely touching localStorage throws a SecurityError when the browser
++	// blocks site data (Vanadium, strict cookie settings); this runs first in
++	// the graph's setup(), so an unguarded throw blanks the whole graph.
++	try {
++		return new Set(
++			JSON.parse(
++				(config.trackVisitedPages === 'session' ? sessionStorage : localStorage).getItem(
++					'starlight-site-graph--visited-pages',
++				) ?? '[]',
++			),
++		);
++	} catch {
++		return new Set();
++	}
+ }
+ 
+ export function simplifySlug(fp: string): string {
 diff --git a/node_modules/starlight-site-graph/config/index.ts b/node_modules/starlight-site-graph/config/index.ts
 index 8a38bbf..5c59fc0 100644
 --- a/node_modules/starlight-site-graph/config/index.ts

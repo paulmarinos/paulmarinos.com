@@ -764,6 +764,12 @@ html[data-has-sidebar] {
 	margin-top: 4rem;
 }
 
+/* A page that opens with prose (the About page) gets the same visible ~42px:
+   a paragraph absorbs none of its margin, so it needs 42px, not 4rem. */
+[data-has-hero] .sl-markdown-content > p:first-child {
+	margin-top: 2.625rem;
+}
+
 /*
  * Collection home headings ("Paul Marinos / Philosophy") carry a newline before
  * the "/" in their hero title. Below 40rem it is honoured, so both always wrap

@@ -135,6 +135,10 @@ Personal site for paulmarinos.com — Astro + Starlight, deployed to GitHub Page
   The cross-link rule is cybersecurity-only: articles in a philosophy pillar may omit
   `relatedTo` (connections there are meant to arise as they do, per the site plan), but any
   entry they declare must still exist. Decided deliberately, with no build warning either.
+- **Favicon**: `public/favicon.svg` (white "PM" in a black circle, light ring) is the source. `favicon.ico`
+  (16/32/48) and `apple-touch-icon.png` (180, white background) are rendered from it and
+  linked through Starlight's `head` config; regenerate both if the SVG changes. The deploy
+  workflow copies all three into the maintenance build.
 - **Node 22** (see `.nvmrc`). Astro 7 will not run on the system Node 18.
 
 ### Theme and graph plugins

@@ -38,7 +38,7 @@ jobs:
           cp maintenance/index.html _maintenance/index.html
           # Same page for every old URL (served with a 404 status).
           cp maintenance/index.html _maintenance/404.html
-          cp public/CNAME public/favicon.svg _maintenance/
+          cp public/CNAME public/favicon.svg public/favicon.ico public/apple-touch-icon.png _maintenance/
       - name: Upload under-construction page
         if: vars.MAINTENANCE == 'true'
         uses: actions/upload-pages-artifact@v3

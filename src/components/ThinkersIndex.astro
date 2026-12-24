@@ -3,9 +3,11 @@
  * The thinkers index: thinkers grouped by area, each name linking to its entry
  * once a library entry with entryType `thinker` and the same title exists.
  * Thinker entries written but not listed in any area appear under "Other", so
- * the index never falls behind the library.
+ * the index never falls behind the library. Written notes with entryType
+ * `thinker` count too, and names match ignoring case (see library-entries.ts).
  */
 import { getCollection } from 'astro:content';
+import { isLibraryEntry, titleKey } from './library-entries';
 
 interface Props {
 	areas: [string, string[]][];
@@ -14,14 +16,22 @@ interface Props {
 const { areas } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
+// Keyed by titleKey; each value keeps the entry's own title for the "Other" row.
 const written = new Map(
 	(await getCollection('docs'))
-		.filter((doc) => doc.data.contentType === 'library' && doc.data.entryType === 'thinker')
-		.map((doc) => [doc.data.title, `${base}${doc.id.replace(/\/index$/, '')}/`]),
+		.filter((doc) => isLibraryEntry(doc.data, 'thinker'))
+		.map((doc) => [
+			titleKey(doc.data.title),
+			{ title: doc.data.title, href: `${base}${doc.id.replace(/\/index$/, '')}/` },
+		]),
 );
+const hrefFor = (name: string) => written.get(titleKey(name))?.href;
 
-const listed = new Set(areas.flatMap(([, names]) => names));
-const other = [...written.keys()].filter((name) => !listed.has(name)).sort();
+const listed = new Set(areas.flatMap(([, names]) => names.map(titleKey)));
+const other = [...written.entries()]
+	.filter(([key]) => !listed.has(key))
+	.map(([, entry]) => entry.title)
+	.sort();
 const rows: [string, string[]][] = other.length > 0 ? [...areas, ['Other', other]] : areas;
 ---
 
@@ -36,7 +46,7 @@ const rows: [string, string[]][] = other.length > 0 ? [...areas, ['Other', other
 				<td>
 					{names.map((name, i) => (
 						<>
-							{written.has(name) ? <a href={written.get(name)}>{name}</a> : name}
+							{hrefFor(name) ? <a href={hrefFor(name)}>{name}</a> : name}
 							{i < names.length - 1 && ', '}
 						</>
 					))}

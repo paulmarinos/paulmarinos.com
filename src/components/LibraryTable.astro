@@ -4,8 +4,11 @@
  * index). Each row links to its page once a library entry of that type with
  * the same title exists. Entries written but not in the planned list are
  * appended, so the table never falls behind the library (see `appendUnlisted`).
+ * Written notes with a matching entryType count too, and titles match ignoring
+ * case (see library-entries.ts).
  */
 import { getCollection } from 'astro:content';
+import { isLibraryEntry, titleKey } from './library-entries';
 
 interface Props {
 	type: string;
@@ -37,17 +40,24 @@ const {
 } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
+// Keyed by titleKey; each value keeps the entry's own title for appended rows.
 const written = new Map(
 	(await getCollection('docs'))
-		.filter((doc) => doc.data.contentType === 'library' && doc.data.entryType === type)
-		.map((doc) => [doc.data.title, `${base}${doc.id.replace(/\/index$/, '')}/`]),
+		.filter((doc) => isLibraryEntry(doc.data, type))
+		.map((doc) => [
+			titleKey(doc.data.title),
+			{ title: doc.data.title, href: `${base}${doc.id.replace(/\/index$/, '')}/` },
+		]),
 );
+const hrefFor = (title: string) => written.get(titleKey(title))?.href;
 
-const planned = new Set(rows.map(([title]) => title));
+const planned = new Set(rows.map(([title]) => titleKey(title)));
 const all = [
-	...(omitWritten ? rows.filter(([title]) => !written.has(title)) : rows),
+	...(omitWritten ? rows.filter(([title]) => !written.has(titleKey(title))) : rows),
 	...(appendUnlisted
-		? [...written.keys()].filter((title) => !planned.has(title)).map((title) => [title, ''] as [string, string])
+		? [...written.entries()]
+				.filter(([key]) => !planned.has(key))
+				.map(([, entry]) => [entry.title, ''] as [string, string])
 		: []),
 ];
 ---
@@ -64,7 +74,7 @@ const all = [
 	<tbody>
 		{all.map(([title, second]) => (
 			<tr>
-				<td>{written.has(title) ? <a href={written.get(title)}>{title}</a> : title}</td>
+				<td>{hrefFor(title) ? <a href={hrefFor(title)}>{title}</a> : title}</td>
 				<td>{second}</td>
 			</tr>
 		))}

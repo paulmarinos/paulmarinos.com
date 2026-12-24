@@ -57,6 +57,11 @@ Personal site for paulmarinos.com — Astro + Starlight, deployed to GitHub Page
   `LibraryTable.astro` renders the arguments index and links a row once an entry of that
   type with the *same title* exists. `templates/philosophy-argument.mdx` is the starting
   point for an argument entry; give it `sidebar: { hidden: true }`.
+  A *written* note also counts as a library entry when it declares an `entryType`; written
+  means it has a writing `status`, which stubs lack, so no index ever links to a stub. The
+  rule lives once in `src/components/library-entries.ts` and is shared by LibraryCatalog,
+  LibraryTable and ThinkersIndex; titles match ignoring case, so the arguments row "The
+  explanatory gap" links to the note "The Explanatory Gap" once it is written.
   `library/texts.mdx` uses `LibraryTable` twice (entryType `text`, matched by title):
   "Referenced" is a hand-kept list of works cited on the site and also picks up any text with
   notes; "Reading list" uses `omitWritten` and `appendUnlisted={false}`, so a text moves to

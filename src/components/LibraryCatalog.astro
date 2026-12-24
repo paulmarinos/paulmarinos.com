@@ -1,6 +1,7 @@
 ---
 /**
- * Lists every philosophy library entry (contentType: library), grouped by
+ * Lists every philosophy library entry (library pages, and written notes with an
+ * entryType; see library-entries.ts), grouped by
  * entryType in the order of ENTRY_TYPES. Renders nothing until the first entry
  * exists, so the library page reads correctly while it is still empty.
  *
@@ -9,6 +10,7 @@
  */
 import { getCollection } from 'astro:content';
 import { ENTRY_TYPES } from '../content.config';
+import { isLibraryEntry } from './library-entries';
 
 const LABELS: Record<(typeof ENTRY_TYPES)[number], string> = {
 	thinker: 'Thinkers',
@@ -24,7 +26,7 @@ const LABELS: Record<(typeof ENTRY_TYPES)[number], string> = {
 };
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const entries = (await getCollection('docs')).filter((doc) => doc.data.contentType === 'library');
+const entries = (await getCollection('docs')).filter((doc) => isLibraryEntry(doc.data));
 
 const groups = ENTRY_TYPES.map((type) => ({
 	label: LABELS[type],

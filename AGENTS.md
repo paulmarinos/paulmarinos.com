@@ -33,7 +33,14 @@ Personal site for paulmarinos.com — Astro + Starlight, deployed to GitHub Page
   `cloud-infra`, `dfir`, `data-privacy`. Philosophy has ten pillars ("inquiries") under
   `src/content/docs/philosophy/`: `mind`, `understanding`, `computation`, `representation`,
   `phenomenology`, `intuition`, `attention`, `way-of-life`, `anthropology`, `technology`.
-  Its plan lives in `private/research/site_plan.md` (gitignored). The sidebar autogenerates
+  Its plan lives in `private/research/site_plan.md` (gitignored); the inquiry names, their
+  one-line descriptions and each page's "Planned notes" come from the later
+  `private/research/content.md`, which supersedes the plan where they differ. Each planned
+  note is a page beside its inquiry's index (`philosophy/understanding/knowledge-by-
+  acquaintance.mdx`) with `contentType: note`, its inquiry as `pillar`, and
+  `sidebar: { hidden: true }`; all 99 began as stubs (description, inquiry link, "Still to be
+  written", and "Related essays" taken from content.md's essay table). Maturity and a
+  writing status are optional on notes until written. The sidebar autogenerates
   from these directories.
 - **The philosophy library** (`philosophy/library/`) holds entries with `contentType: library`
   and an `entryType` (thinker, text, concept, argument, position, objection, question,

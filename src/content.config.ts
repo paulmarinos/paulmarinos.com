@@ -39,6 +39,7 @@ export const CONTENT_TYPES = [
 	'essay',
 	'library',
 	'thread',
+	'note',
 ] as const;
 
 // Philosophy library entries (contentType: library) declare one of these.
@@ -146,6 +147,28 @@ export const collections = {
 								code: z.ZodIssueCode.custom,
 								path: ['updated'],
 								message: 'Threads must declare an `updated` date.',
+							});
+						}
+						return;
+					}
+
+					// Philosophy notes belong to one inquiry (their pillar) and date
+					// themselves. They start as stubs, so maturity and a writing status
+					// are optional until the note is written; the cross-link rule is
+					// cybersecurity-only anyway.
+					if (value.contentType === 'note') {
+						if (!value.pillar || !PHILOSOPHY_PILLARS.includes(value.pillar)) {
+							ctx.addIssue({
+								code: z.ZodIssueCode.custom,
+								path: ['pillar'],
+								message: 'Notes must declare the philosophy inquiry they belong to as `pillar`.',
+							});
+						}
+						if (!value.updated) {
+							ctx.addIssue({
+								code: z.ZodIssueCode.custom,
+								path: ['updated'],
+								message: 'Notes must declare an `updated` date.',
 							});
 						}
 						return;

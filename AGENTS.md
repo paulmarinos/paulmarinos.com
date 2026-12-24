@@ -40,7 +40,15 @@ Personal site for paulmarinos.com — Astro + Starlight, deployed to GitHub Page
   acquaintance.mdx`) with `contentType: note`, its inquiry as `pillar`, and
   `sidebar: { hidden: true }`; all 99 began as stubs (description, inquiry link, "Still to be
   written", and "Related essays" taken from content.md's essay table). Maturity and a
-  writing status are optional on notes until written. The sidebar autogenerates
+  writing status are optional on notes until written.
+- **Philosophy essays** live in `philosophy/essays/` (`contentType: essay`): an index grouping
+  the 25 planned essays into content.md's five collections, and one stub per essay with its
+  "Supporting notes". Notes' "Related essays" link back, so notes and essays form a two-way
+  network on the map. Both lists come from content.md's essay table. `templates/
+  philosophy-note.mdx` and `templates/philosophy-essay.mdx` hold the writing structures from
+  content.md sections 5 and 6; replace a stub's body with one, keeping its title.
+- **Principal thinkers** close each inquiry page. Names use the thinkers index's spelling
+  (`library/thinkers.mdx`); add a new name there too. The sidebar autogenerates
   from these directories.
 - **The philosophy library** (`philosophy/library/`) holds entries with `contentType: library`
   and an `entryType` (thinker, text, concept, argument, position, objection, question,

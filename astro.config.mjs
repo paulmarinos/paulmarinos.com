@@ -51,9 +51,11 @@ const sections = [
 			{ label: 'Philosophical Anthropology & Spiritual Traditions', dir: 'anthropology', color: 'nodeColor9' },
 			{ label: 'Technology, Efficiency & Human Flourishing', dir: 'technology', color: 'nodeColorExternal' },
 		],
-		extraTags: ['library', 'threads'],
-		// Sidebar entries after the pillars.
+		extraTags: ['library', 'threads', 'essays'],
+		// Sidebar entries after the pillars. Essays is a single link: its 25 pages
+		// are reached from the essays index, not listed in the sidebar.
 		extraSidebar: [
+			{ label: 'Essays', link: '/philosophy/essays/' },
 			{ label: 'Library', collapsed: true, items: [{ autogenerate: { directory: 'philosophy/library' } }] },
 		],
 	},
